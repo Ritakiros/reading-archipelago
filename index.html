@@ -1,20 +1,21 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
 <title>閱讀群島 READING ARCHIPELAGO</title>
-<meta name="description" content="把臺北市立圖書館 69 個服務據點畫成 14 座 3D 島嶼：看開館時間、館藏特色與設施，輸入書名找有館藏的島。非官方網站。">
+<meta name="description" content="把臺北市立圖書館 69 個服務據點畫成 14 座 3D 島嶼：看開館時間、分館最新活動、兒童遊戲區與樂齡中心，找離你最近的館、集章，還有隨機推薦書單。非官方網站。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="閱讀群島 READING ARCHIPELAGO">
-<meta property="og:description" content="把臺北市立圖書館 69 個服務據點畫成 14 座 3D 島嶼：看開館時間、館藏特色與設施，輸入書名找有館藏的島。非官方網站。">
+<meta property="og:description" content="把臺北市立圖書館 69 個服務據點畫成 14 座 3D 島嶼：看開館時間、分館最新活動、兒童遊戲區與樂齡中心，找離你最近的館、集章，還有隨機推薦書單。非官方網站。">
 <meta property="og:url" content="https://ritakiros.github.io/reading-archipelago/">
 <meta property="og:image" content="https://ritakiros.github.io/reading-archipelago/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="閱讀群島 READING ARCHIPELAGO">
-<meta name="twitter:description" content="把臺北市立圖書館 69 個服務據點畫成 14 座 3D 島嶼：看開館時間、館藏特色與設施，輸入書名找有館藏的島。非官方網站。">
+<meta name="twitter:description" content="把臺北市立圖書館 69 個服務據點畫成 14 座 3D 島嶼：看開館時間、分館最新活動、兒童遊戲區與樂齡中心，找離你最近的館、集章，還有隨機推薦書單。非官方網站。">
 <meta name="twitter:image" content="https://ritakiros.github.io/reading-archipelago/og.png">
+<meta name="author" content="YUNG JU KAO">
 <link rel="icon" href="data:,">
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<meta name="claude:viewport-fit-sides" content="cover">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
@@ -91,7 +92,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.25;
 .quizcard span{font-size:12px;color:var(--muted)}
 .quizcard i{margin-left:auto;font-style:normal;color:var(--roof);font-size:18px}
 .search{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;background:#fff;color:var(--ink)}
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .tabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px;cursor:pointer;font-size:13px}
 .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .list{overflow-y:auto;flex:1;min-height:0;display:flex;flex-direction:column;margin:0 -6px;padding:0 6px}
@@ -151,7 +152,6 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.25;
 .modal p{margin:0;color:var(--muted)}
 .mrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .btn{border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--ink);color:var(--paper);font-weight:500}
-.btn.bkgo{display:block;text-align:center;text-decoration:none;padding:12px 18px;font-size:15px;background:var(--accent);color:var(--accent-ink);font-weight:700;overflow-wrap:anywhere}
 .btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
 .opts{display:grid;gap:8px}
 .opts button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer}
@@ -190,14 +190,96 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.25;
 .steps span::before{content:"✓ ";color:var(--open)}
 .steps span.now::before{content:"⏳ "}
 .steps span.now{color:var(--ink)}
-@media (max-width:760px){.quizcard{display:none}}
+@media (max-width:760px){.quizcard{display:none}.bookform .hint,.mine .hint0{display:none}}
+.acts{border-top:1px dashed var(--line);margin-top:4px;padding-top:6px}
+.acts summary{cursor:pointer;font-size:13px;font-weight:500;list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.acts summary::-webkit-details-marker{display:none}
+.acts summary::before{content:"▸";color:var(--roof);transition:transform .15s}.acts[open] summary::before{transform:rotate(90deg)}
+.acts summary b{font-family:var(--f-mono);background:var(--roof);color:#fff;border-radius:999px;padding:0 7px;font-size:11px}
+.acts .soon{font-size:11.5px;color:#8A2E14;background:#FDE3D9;border-radius:999px;padding:0 8px}
+.alist{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.act{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;text-decoration:none;color:var(--ink)}
+a.act:hover b{text-decoration:underline}
+.act .ab{display:flex;flex-direction:column;min-width:0;font-size:12.5px;line-height:1.45}
+.act .ab b{font-weight:500}
+.act em{font-style:normal;font-size:10.5px;color:#8A2E14;border:1px solid #F3B9A4;border-radius:5px;padding:0 4px;align-self:flex-start;margin-top:1px}
+.act .aw{font-family:var(--f-mono);font-size:11px;color:var(--muted)}.act .aw.today{color:#226B3A;font-weight:600}
+.act .ai{font-size:11.5px;color:var(--muted)}
+.asub{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;color:var(--muted);margin-top:4px}
+.et{font-family:var(--f-mono);font-size:10.5px;border-radius:5px;padding:1px 5px;white-space:nowrap;background:#EEE6D8;color:#5B4A2E}
+.et.k1{background:#FDE3D9;color:#8A2E14}.et.k2{background:#E3EEF9;color:#1F4E79}.et.k3{background:#EFE3F6;color:#5B2C78}.et.k4{background:#FBEFCF;color:#7A5605}.et.k5{background:#E3F3E7;color:#226B3A}.et.k6{background:#DDF0F1;color:#1E5F64}.et.k7{background:#F2E8DC;color:#6B4A22}.et.k8{background:#ECEEEE;color:#555F5F}
+.row.arow{grid-template-columns:auto 1fr auto}
+.row.arow .c{font-size:10.5px;color:#8A2E14}
+
+.mine{display:flex;flex-direction:column;gap:6px}
+.mine .hint0{margin:0;font-size:12px;color:var(--muted)}
+.favrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;border:1px solid #F0D49A;background:#FFF6E0;border-radius:12px;padding:7px 10px;cursor:pointer;width:100%}
+.favrow .fn{font-weight:700;font-size:13.5px}
+.favrow .fw{grid-column:1/-1;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mbtns .btn{padding:6px 8px;font-size:12.5px}
+.mbtns .btn b{font-family:var(--f-mono);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:0 6px;font-size:11px}
+.mebtn{display:flex;gap:6px;flex-wrap:wrap}
+.chipbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.chipbtn.on{background:#FFF1D0;border-color:#E0A526;color:#6B4A05}
+.spec{display:flex;flex-direction:column;gap:4px}
+.sp{font-size:12.5px;border-radius:10px;padding:6px 9px;display:flex;flex-direction:column;gap:2px}
+.sp b{font-weight:700}
+.sp small{font-size:11px;color:var(--muted)}
+.sp.kids{background:#FDEBF1;color:#7A2448}
+.sp.sen{background:#E6F4EA;color:#1F5A33}
+.cal{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.cal a{font-size:11.5px;color:var(--teal)}
+.lab .ic{font-size:11px;letter-spacing:-1px}.lab .bd:empty{display:none}
+.lab.fav{border-color:#E0A526;box-shadow:0 0 0 2px #F5B92166,0 3px 8px rgba(60,40,10,.18)}
+.lab.fav::before{content:"★";color:#E0A526;font-size:12px}
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(70px + var(--sb));background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:13px;z-index:30;max-width:calc(100% - 32px);text-align:center}
+.nform{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:13px}
+.nform select,.nform input,.nopt select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+.nopt{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center}
+.nres{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow-y:auto}
+.nrow{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer}
+.nrow .nk{font-family:var(--f-display);font-size:18px;color:var(--roof)}
+.nrow .nt{display:flex;flex-direction:column;min-width:0}.nrow small{color:var(--muted);font-size:11.5px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;max-height:34vh;overflow-y:auto}
+.pcell{border:1px dashed var(--line);background:#fff;border-radius:12px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-size:12px}
+.pcell .ps{font-size:20px;line-height:1.2;color:var(--line)}
+.pcell small{font-family:var(--f-mono);color:var(--muted)}
+.pcell.some{border-style:solid;border-color:#F0D49A;background:#FFF8E6}
+.pcell.done{border-style:solid;border-color:#E0A526;background:#FFF1D0}
+.badges{display:flex;flex-wrap:wrap;gap:6px;max-height:22vh;overflow-y:auto}
+.badge{font-size:12px;border-radius:10px;padding:4px 8px;background:#F1EEE8;color:#8A8F8E;display:flex;flex-direction:column}
+.badge small{font-size:10.5px}
+.badge.got{background:#FFF1D0;color:#6B4A05;border:1px solid #E0A526}
+.plog summary{cursor:pointer;font-size:12.5px;color:var(--muted)}
+.bfrow .btn{text-decoration:none;display:inline-flex;align-items:center}
+.bfrow2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.bfrow2 .linkbtn{font-size:12.5px;padding:0;white-space:nowrap}
+.blist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto}
+.bk{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:3px}
+.bk .bt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.bk .bt a{color:var(--ink);text-decoration:none}.bk .bt a:hover b{text-decoration:underline}
+.bk .bg{font-family:var(--f-mono);font-size:10.5px;background:var(--paper2);border-radius:5px;padding:0 5px;white-space:nowrap;color:var(--muted)}
+.bk .ba{font-size:12px;color:var(--muted)}
+.bk p{margin:0;font-size:13px;color:var(--ink)}
+.bk .bm{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11px;color:var(--muted);align-items:center}
+.bk .bm .linkbtn{font-family:var(--f-body);font-size:12px;padding:0}
+.brand .logo .credit{display:block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;color:var(--muted);margin-top:3px}
+.credit2{font-family:var(--f-mono);letter-spacing:.1em}
+@media (max-width:760px){
+  .index{height:56%}
+  .index .head .eyebrow,.index .head h2{display:none}
+  .index{gap:8px;padding-top:calc(10px + var(--st))}
+  .bookform{padding:8px 10px}.bookform label{font-size:15px}
+}
 /* fallback */
 .nogl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--ink)}
 
 /* mobile: index becomes bottom sheet */
 @media (max-width:760px){
   .brand{padding:8px 10px}.brand .logo{font-size:22px}.brand .sub{display:none}
-  .tools{top:calc(64px + var(--st));left:12px;right:12px;transform:none;max-width:none;align-items:stretch}
+  .tools{top:calc(84px + var(--st));left:12px;right:12px;transform:none;max-width:none;align-items:stretch}
   .seg{overflow-x:auto}
   .corner{right:calc(12px + var(--sr))}
   .corner .pill.opt{display:none}
@@ -208,7 +290,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.25;
   .index h2{font-size:20px}
   .detail{top:auto;left:0;right:0;bottom:0;width:auto;height:58%;border-radius:18px 18px 0 0;padding-bottom:var(--sb)}
   .livechip{bottom:auto;top:calc(12px + var(--st));left:auto;right:calc(12px + var(--sr));display:none}
-  .log{left:12px;right:12px;width:auto;bottom:auto;top:calc(150px + var(--st));max-height:50%}
+  .log{left:12px;right:12px;width:auto;bottom:auto;top:calc(170px + var(--st));max-height:50%}
 }
 .grab{display:none;width:40px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 2px;border:0;padding:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.seg .live,.livechip .dot{animation:none}.index{transition:none}}
@@ -219,7 +301,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.25;
   <div id="labels"></div>
 
   <div class="brand card">
-    <div class="logo">閱讀群島<small>READING ARCHIPELAGO</small></div>
+    <div class="logo">閱讀群島<small>READING ARCHIPELAGO</small><span class="credit">Design by YUNG JU KAO</span></div>
     <div class="sub"><b>北市圖服務據點地圖</b>14 座島 · 69 個據點</div>
   </div>
 
@@ -244,13 +326,14 @@ h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.25;
       <h2>把閱讀，連起來。</h2>
       <div class="meta" id="indexMeta"></div>
     </div>
-    <form class="bookform" id="bookForm" autocomplete="off"><label for="bookQ" id="bookLabel">輸入書名或 ISBN，到北市圖館藏查詢</label>
-      <div class="bfrow"><input id="bookQ" type="search" placeholder="書名或 ISBN，例如：原子習慣" enterkeyhint="go"><button class="btn" type="submit">⛵ 啟航</button></div><span class="hint" id="bookHint">會附上北市圖館藏查詢連結。</span></form>
-    <button class="quizcard" id="quizCard" type="button"><div><b>你是哪一種讀者？</b><span>四個問題，找到最適合你的那座島和分館。</span></div><i>›</i></button>
-    <input class="search" id="q" type="search" placeholder="搜尋分館、特色、地址：漫畫、天文、萬華…" aria-label="搜尋分館或主題">
-    <div class="tabs"><button type="button" id="tab-isl" aria-pressed="true">島嶼</button><button type="button" id="tab-open" aria-pressed="false">現在開放</button><button type="button" id="tab-svc" aria-pressed="false">服務</button></div>
+    <form class="bookform" id="bookForm" autocomplete="off"><label for="bookQ">查一本書</label>
+      <div class="bfrow"><input id="bookQ" type="search" placeholder="書名、作者或 ISBN" enterkeyhint="search"><a class="btn" id="bookGo" href="https://book.tpml.edu.tw/" target="_blank" rel="noopener">查詢 ↗</a></div>
+      <div class="bfrow2"><span class="hint">在北市圖館藏查詢系統開新分頁，看哪一館有、線上預約。</span><button type="button" class="linkbtn" id="bookRec">📚 隨機推薦書單</button></div></form>
+    <div class="mine" id="mine"></div>
+    <input class="search" id="q" type="search" placeholder="搜尋分館、特色、活動：漫畫、電影、萬華…" aria-label="搜尋分館或主題">
+    <div class="tabs"><button type="button" id="tab-isl" aria-pressed="true">島嶼</button><button type="button" id="tab-open" aria-pressed="false">現在開放</button><button type="button" id="tab-act" aria-pressed="false">活動</button><button type="button" id="tab-svc" aria-pressed="false">服務</button></div>
     <div class="list" id="list"></div>
-    <div class="foot">據點、館藏特色、設施、開館時間、異動與活動擷取自<a href="https://tpml.gov.taipei/cp.aspx?n=1F9AED300D314011" target="_blank" rel="noopener">北市圖官網</a>（2026-10-29）。非官方網站，出門前請再確認官網公告。</div>
+    <div class="foot">據點與設施擷取自<a href="https://tpml.gov.taipei/cp.aspx?n=1F9AED300D314011" target="_blank" rel="noopener">北市圖官網</a>；開館時間、異動與活動取自官網首頁與<a href="https://tpml.gov.taipei/cp.aspx?n=F4BBE17D3087D721" target="_blank" rel="noopener">12 月藝文活動表</a>（2026-12-03）。非官方網站，出門前請再確認官網公告。<br><span class="credit2">Design by YUNG JU KAO</span></div>
   </aside>
 
   <section class="detail card" id="detail" hidden aria-live="polite"></section>
@@ -350,57 +433,31 @@ const ISLANDS=[
 ];
 const FASTBOOK=['總館 1 樓門口','捷運信義安和站 1 號出口','臺北車站地下 1 樓剪票口旁','捷運小南門站 3、4 號出口 B1 夾層','捷運台北小巨蛋站 1 號出口','松山車站地下 1 樓','臺北市政府中央北區','南港車站地下 2 樓','捷運行天宮站 2 號出口'];
 const AM={'自':'自修室','箱':'還書箱','哺':'哺乳室','梯':'無障礙電梯','證':'RFID 辦證','筆':'筆電區','取':'預約書自助取書','E':'學習E樂園','原':'原住民族資料專區','新':'新住民閱讀專區','青':'青少年閱覽區','菌':'除菌箱','討':'討論小間'};
-const FILTERS=[['自','自修室'],['seat','座位線上預約'],['筆','筆電區'],['青','青少年閱覽區'],['哺','哺乳室'],['梯','無障礙電梯'],['E','學習E樂園'],['night','夜間自助'],['證','RFID 辦證']];
-const matchF=(b,f)=>f==='seat'?!!b.seat:f==='night'?!!b.night:b.s.includes(f);
+
+/* 兒童遊戲空間與樂齡中心（北市圖分館簡介、樂齡學習中心網站，2026-12-03；廣慈依館員提供） */
+const KIDS={'柳鄉兒童圖書館':'玩具圖書館：各式玩具館內借用、多媒體互動區、親子工作站，適合 0–10 歲','親子美育數位圖書館':'2 樓兒童專區（限 12 歲以下）：多媒體互動區、AR 故事、親子碰碰區，親子互動教室可預約','廣慈分館':'4 樓兒童閱覽室，親子友善（館員推薦）','大同分館':'B1 祖孫代間共學中心：玩具、桌遊與兒童繪本，祖孫可以一起玩'};
+const SENIOR={'總館':['11 樓臺北市樂齡學習示範中心：健康檢測區可量血壓，另有運動健身區、電腦區',1],'東湖分館':['1 樓內湖區樂齡學習中心：可量血壓、體重體脂',1],'景新分館':['1 樓文山區樂齡學習中心：設有血壓計，民眾可使用；週一至五 9–12、14–17 時',1],'大同分館':['B1 大同區樂齡學習中心：週一至五 9–12、14–17 時',0],'葫蘆堵分館':['9 樓士林區樂齡學習中心：學員可借用桌遊',0],'三民分館':['6 樓松山區樂齡學習資源中心',0]};
+const SENIOR_NOTE='55 歲以上可免費辦樂齡學員證（帶 1 吋照片和身分證），上課與部分設備需學員證。';
+const SENIOR_URL='https://seniorlearning-tpml.gov.taipei/';
+const FILTERS=[['kids','🧸 兒童遊戲區'],['senior','🌿 樂齡中心'],['bp','❤️ 可量血壓'],['自','自修室'],['seat','座位線上預約'],['筆','筆電區'],['青','青少年閱覽區'],['哺','哺乳室'],['梯','無障礙電梯'],['E','學習E樂園'],['night','夜間自助'],['證','RFID 辦證']];
+const matchF=(b,f)=>f==='kids'?!!KIDS[b.n]:f==='senior'?!!SENIOR[b.n]:f==='bp'?!!(SENIOR[b.n]&&SENIOR[b.n][1]):f==='seat'?!!b.seat:f==='night'?!!b.night:b.s.includes(f);
 /* 官網開館規則與異動 */
-const HOLI={'2026-01-01':'開國紀念日','2026-02-05':'圖書整理日','2026-02-15':'春節','2026-02-16':'春節','2026-02-17':'春節','2026-02-18':'春節','2026-02-19':'春節','2026-02-20':'春節','2026-02-28':'和平紀念日','2026-03-05':'圖書整理日','2026-04-02':'圖書整理日','2026-04-04':'兒童節','2026-04-05':'清明節','2026-05-01':'勞動節','2026-05-07':'圖書整理日','2026-06-04':'圖書整理日','2026-06-19':'端午節','2026-07-02':'圖書整理日','2026-08-06':'圖書整理日','2026-09-03':'圖書整理日','2026-09-25':'中秋節','2026-09-28':'教師節','2026-10-01':'圖書整理日','2026-10-10':'國慶日','2026-10-25':'光復紀念日','2026-11-05':'圖書整理日','2026-11-28':'地方選舉日','2026-12-03':'圖書整理日','2026-12-25':'行憲紀念日'};
+const HOLI={'2026-01-01':'開國紀念日','2026-02-05':'圖書整理日','2026-02-15':'春節','2026-02-16':'春節','2026-02-17':'春節','2026-02-18':'春節','2026-02-19':'春節','2026-02-20':'春節','2026-02-28':'和平紀念日','2026-03-05':'圖書整理日','2026-04-02':'圖書整理日','2026-04-04':'兒童節','2026-04-05':'清明節','2026-05-01':'勞動節','2026-05-07':'圖書整理日','2026-06-04':'圖書整理日','2026-06-19':'端午節','2026-07-02':'圖書整理日','2026-08-06':'圖書整理日','2026-09-03':'圖書整理日','2026-09-25':'中秋節','2026-09-28':'教師節','2026-10-01':'圖書整理日','2026-10-10':'國慶日','2026-10-25':'光復紀念日','2026-11-05':'圖書整理日','2026-11-28':'地方選舉日','2026-12-03':'圖書整理日','2026-12-25':'行憲紀念日','2027-01-01':'開國紀念日','2027-01-07':'圖書整理日','2027-02-04':'春節','2027-02-05':'春節','2027-02-06':'春節','2027-02-07':'春節','2027-02-08':'春節','2027-02-09':'春節','2027-02-28':'和平紀念日','2027-03-04':'圖書整理日','2027-04-01':'圖書整理日','2027-04-04':'兒童節','2027-04-05':'清明節','2027-05-01':'勞動節','2027-05-06':'圖書整理日','2027-06-03':'圖書整理日','2027-06-09':'端午節','2027-07-01':'圖書整理日','2027-08-05':'圖書整理日','2027-09-02':'圖書整理日','2027-09-15':'中秋節','2027-09-28':'教師節','2027-10-07':'圖書整理日','2027-10-10':'國慶日','2027-10-25':'光復紀念日','2027-11-04':'圖書整理日','2027-12-02':'圖書整理日','2027-12-25':'行憲紀念日'};
 const CLOSURE={'木柵分館':['2026-10-30','2026-12-29','館舍地坪整修暨屋頂防水工程'],'李科永紀念圖書館':['2026-10-30','2027-02-18','空調設備裝設暨監控工程'],'秀山民眾閱覽室':['2026-09-01','2026-12-20','館舍暨廁所整修工程'],'百齡智慧圖書館':['2026-08-01','2026-10-28','百齡國小大樓耐震補強工程'],'內湖分館':['2026-11-26','2026-11-29','辦理選務作業']};
-const NOTE={'松山分館替代服務處':'松山分館整修期間由此提供服務；每月最後一個週一另休館，未設還書箱。','啟明分館':'音樂廳屋頂更換暨空間改造工程至 10/30。','萬興分館':'外牆防水改善工程延至 10/30 竣工。','內湖分館':'11/26–29 配合選舉與公投選務閉館。','東湖分館':'至 11/6 封閉 3、4 樓（創客與科技、樂齡學習空間工程），服務內容配合調整。','陽明借還書工作站':'115 年 7–12 月服務時間調整，請見官網公告。','龍安民眾閱覽室':'採閉架式，書由館員代取。','士林分館':'設有 24 小時預約書自助取書櫃與討論小間。','大安分館':'官網標示目前已閉館。','東園分館':'官網標示目前已閉館。','永建分館':'官網標示目前已閉館。'};
+const NOTE={'松山分館替代服務處':'松山分館整修期間由此提供服務；每月最後一個週一另休館，未設還書箱。','東湖分館':'配合空間整修工程，部分區域封閉、服務調整至 12/14。','FastBook 全自動借書站':'臺北車站站 12/14–12/30 機臺遷移，暫停服務。','陽明借還書工作站':'115 年 7–12 月服務時間調整，請見官網公告。','龍安民眾閱覽室':'採閉架式，書由館員代取。','士林分館':'設有 24 小時預約書自助取書櫃與討論小間。','大安分館':'官網標示目前已閉館。','東園分館':'官網標示目前已閉館。','永建分館':'官網標示目前已閉館。'};
 const NEWS=[
- ['10/28','內湖分館 11/26–29 配合選務閉館'],
- ['10/29','百齡智慧圖書館耐震補強工程結束，恢復開放'],
- ['10/30','木柵分館起全面閉館，至 12/29'],
- ['10/30','李科永紀念圖書館起全面閉館，至 116/2/18'],
- ['10/30','啟明分館音樂廳工程、萬興分館外牆工程預計完工'],
- ['11/05','每月第一個星期四，圖書整理清潔日，各館休館'],
- ['11/06','東湖分館 3、4 樓工程結束'],
- ['11/28','地方公職人員選舉日，休館'],
- ['12/20','秀山民眾閱覽室整修閉館結束']
+ ['11/30','臺北車站 FastBook 12/14–12/30 機臺遷移，暫停服務'],
+ ['11/13','東湖分館部分區域封閉，服務調整延長至 12/14'],
+ ['10/30','木柵分館全面閉館至 12/29'],
+ ['10/30','李科永紀念圖書館全面閉館至 116/2/18'],
+ ['09/01','秀山民眾閱覽室整修閉館至 12/20'],
+ ['12/25','行憲紀念日，各館休館'],
+ ['01/07','116 年 1 月圖書整理清潔日，各館休館']
 ];
-const SVCNEWS=[['10/22','總館「臺北時代印記」老照片徵選活動公布獲獎名單','E4B0F4D491387475'],['10/12','「好書大家讀」第 91 梯次優良少年兒童讀物開始徵件','4DD08CA0BE552683'],['09/14','借閱證可以結合台北通','F6FD62B46514BEC5'],['04/07','防範詐騙訊息宣導','C3CA95F736B1BBBB']];
+const SVCNEWS=[['12/01','116/1/7 起停止預約書到館「電話通知」，請改用 LINE 或 APP 通知','F273004C251076D3'],['09/14','借閱證可以結合台北通','F6FD62B46514BEC5'],['06/24','陽明借還書工作站 7–12 月服務時間調整','C68CD0F5AB519654']];
 const SVCNEWS_URL='https://tpml.gov.taipei/News_Content.aspx?n=312ED56D937139DC&sms=78D644F2755ACCAA&s=';
 const EV_URL='https://tpml.gov.taipei/News_Content.aspx?n=3951678DEC0A8461&sms=9D72E82EC16F3E64&s=';
-const EVENTS=[
- ['10/29','總館','兒童','小小世界：日文繪本故事時間','7117EA16AAFD71B2'],
- ['10/28','東湖分館','講座','跟著 AI 去散步，智慧走讀趣','637A8F055DA99683'],
- ['10/28','永春分館','講座','《答案不在辦公室》職業探索講座','60DF8B91DE904BFB'],
- ['10/28','南港分館','講座','從「慢老」到「慢老 2.0」健康講座','6790320CD9D1899E'],
- ['10/28','西湖分館','書展','「借一本打動你的心」可外借主題書展','C9CDDB37A73481BA'],
- ['10/28','景美分館','電影','11 月 Fun 輕鬆電影院','823318D8A42452AD'],
- ['10/28','大直分館','電影','11 月假日電影院','8F2FA607B96DFFC8'],
- ['10/28','親子美育數位圖書館','電影','星期六電影同樂會','31E77630861809A8'],
- ['10/28','王貫英先生紀念圖書館','電影','11 月週日電影院','CE2A365C9ECC7842'],
- ['10/28','吉利分館','電影','11 月唭哩岸電影院','1B69E39BA75297D7'],
- ['10/28','三民分館','電影','週日影展 Sunday Movies','B92AA20A9F490F19'],
- ['10/27','士林分館','主題','「閱讀無垠：地球」SDGs 與泰國文化系列','016AB4A790157571'],
- ['10/26','天母分館','書展','「新住民之悅讀西歐」書展','210C55E449F6F533'],
- ['10/26','柳鄉兒童圖書館','主題','「跟著青山王去旅行」閱讀推廣','ED584063A21578ED'],
- ['10/26','清江分館','電影','11–12 月清江電影臺','3EC7A50BEEA225A5'],
- ['10/26','建成分館','電影','11 月雙連電影院','EFE47E71B446382B'],
- ['10/24','王貫英先生紀念圖書館','兒童','11 月週六童樂會兒童影片','3DD744AF77E00471'],
- ['10/22','李科永紀念圖書館','書展','「漫讀・閱心境」主題書展','328CBD16BEB01854'],
- ['10/21','西湖分館','講座','12/19 愛樂賞析：琴的千年知遇','6ADB5CB4EF6D2FA6'],
- ['10/21','舊莊分館','書展','「療癒手作坊」主題書展','72F0348670AABA3C'],
- ['10/20','西湖分館','電影','安可電影院','AF2D7CCA0518F8E9'],
- ['10/19','永春分館','電影','11 月假日電影院','E45D5AE56AE431D3'],
- ['10/19','東湖分館','兒童','萬聖節童樂會：小怪獸出任務','01EADB66F582C4FC'],
- ['10/19','西湖分館','講座','12/6 愛樂賞析：歌唱致勝技巧','F492BEBC527519C8'],
- ['10/16','景新分館','講座','AI 時代的訊息與影像查證工作坊','3678A11A4A084D1E'],
- ['10/16','景新分館','書展','「萬物皆有數」館藏特色書展','F7352C7079F7A1BA'],
- ['10/16','萬華分館','書展','「愛閱生活節」系列書展','367DCB3B63317FDA'],
- ['10/16','北投分館','書展','「今天，你的心情是什麼？」情緒主題書展','5E760599097DAFBA']
-];
-const evFor=n=>EVENTS.filter(e=>e[1]===n);
+
 const SV='https://tpml.gov.taipei/News_Content.aspx?n=CD4793DE89132E89&sms=71AD87982060791E&s=';
 const SERVICES=[
  ['借書','網路辦證','線上申請借閱證，也可以結合台北通。','https://book.tpml.edu.tw/register'],
@@ -458,6 +515,253 @@ const SIMS=[['即時',null],['清晨',6*60],['白天',12*60],['黃昏',18*60],['
 function nowT(){const t=tp(new Date());if(S.sim!=null)t.min=S.sim;return t}
 function islandStats(i,t){let o=0,n=0;ISLANDS[i].b.forEach(b=>{const s=status(b,t);if(s.s!=='na'){n++;if(isOpen(s.s))o++}});return{o,n}}
 const SCOL={open:'#3E9E5C',soon:'#E0A526',self:'#2E7F86',closed:'#A0A7A6',na:'#7C8FB0'};
+
+/* ================= 活動（北市圖「每月藝文活動表」115 年 12 月版，11/30 更新；首頁最新消息，擷取 2026-12-03） ================= */
+const ACT_YM=[2026,12];
+const MONTHLY_URL='https://tpml.gov.taipei/cp.aspx?n=F4BBE17D3087D721';
+const MT=`講座|每月一書講座|12/12（六）14:30-16:30|總館|古生物學家在幹嘛｜蔡政修（本書作者）
+講座|週末電影賞析講座|12/19（六）13:30-16:30|總館|五月雪（普）｜江怡音
+講座|古典音樂欣賞講座|12/20（日）09:30-12:30|總館|當今英國皇家舞團的兩位芭蕾巨星｜黃志伸
+講座|電影賞析講座|12/20（日）13:30-16:30|總館|我的企鵝朋友（輔12）｜吳宜蓁（心理師）
+講座|市民生活講座★|12/05（六）14:00-16:00|舊莊分館|火災了怎麼辦 火柴貓大作戰桌遊體驗｜廖宇潔
+講座|多元閱讀講座★|12/12（六）10:00-12:00|民生分館|紙上聖誕派對：聽故事、做手工書的溫馨時光｜王淑芬（作家）
+講座|親職教育講座★|12/18（五）10:00-12:00|民生分館|準備好的環境，準備好的大人：在日常生活中陪孩子長出獨立與自信｜Penny（蒙特梭利教師）
+講座|親職教育講座★|12/19（六）10:30-12:00|六合分館|親職教育講座｜王中豪（小兒科醫師）
+講座|多元閱讀講座★|12/13（日）09:30-12:30|永春分館|AI影片輕鬆做，真假訊息看得懂｜陳聖哲
+講座|有愛無礙照護講座|12/17（四）09:00-12:00|王貫英先生紀念圖書館|冬季養生｜黃瓊珧（護理管理師）
+講座|有愛無礙照護講座|12/24（四）09:00-12:00|王貫英先生紀念圖書館|前列腺不想胖：談男性泌尿生殖疾病與保健｜黃瓊珧（護理管理師）
+講座|有愛無礙照護講座|12/31（四）09:00-12:00|王貫英先生紀念圖書館|認識心血管及高血壓疾病與預防｜黃瓊珧（護理管理師）
+講座|市民生活講座★|12/06（日）14:00-16:00|萬興分館|旅行中的世界經典建築（實體建築模型展演）｜林墾
+講座|西湖愛樂賞析講座|12/06（日）14:00-17:00|西湖分館|從會唱歌到唱出冠軍：百萬冠軍的歌唱致勝技巧｜廖君旻
+講座|西湖愛樂賞析講座|12/12（六）14:00-17:00|西湖分館|音樂中的萌寵：汪星人之歌｜陳昭儀
+講座|西湖愛樂賞析講座|12/19（六）14:00-16:00|西湖分館|琴為何物：絲與桐的千年知遇｜林彥邦
+講座|多元閱讀講座|12/06（日）14:00-17:00|葫蘆堵分館|別讓假健康訊息騙走退休金！律師的長輩媒體素養課｜羅健新（律師）
+講座|多元閱讀講座|12/26（六）14:00-16:00|天母分館|歐洲現代化的起點：15世紀古騰堡印刷技術解析｜吳宇凡
+講座|親職教育講座★|12/12（六）10:30-12:00|清江分館|親職教育講座｜王中豪（小兒科醫師）
+推廣|好書交享閱二手書交換活動|12/27（日）10:00-16:00|總館|總館 B2 二手書交換區，捐書換點券、點券換書
+推廣|書海相連．借閱十書換一書|即日起至12/31|六合分館|
+推廣|自助借書集點好禮拉拉樂|即日起至12/31|六合分館|
+推廣|《民生慢讀誌》你的心情，換我的新書|即日起至12/31|民生分館|
+推廣|「種豆得豆 借書得書」閱讀推廣活動|即日起至12/31|舊莊分館|
+推廣|「世界麵包旅行」閱讀推廣活動|即日起至116/02/26|舊莊分館|
+推廣|「機不可失，閱讀更自在!」月閱抽獎活動|即日起至12/31|萬華分館|
+推廣|「悅讀迎新，書香滿載」閱讀存摺活動|即日起至12/31|建成分館|
+推廣|「樂讀好時光，獨享抽好禮」閱讀存摺抽獎活動|即日起至12/31|建成分館|
+推廣|書香隨筆閱讀存摺活動|即日起至12/31|延平分館|
+推廣|「借書答題抽抽樂2」館特書展暨有獎徵答|即日起至12/31|建成分館|
+推廣|自助借閱送書趣|即日起至12/31|景新分館|
+推廣|「馬」上看書・「閱」在其中 聯合閱讀推廣活動|即日起至12/15|萬興分館|與萬芳民眾閱覽室合辦
+推廣|「馬」上看書・「閱」在其中 聯合閱讀推廣活動|即日起至12/15|萬芳民眾閱覽室|與萬興分館合辦
+推廣|「川端町・集點悅讀」閱讀系列推廣活動|即日起至12/31|王貫英先生紀念圖書館|
+推廣|「川端町・書緣拾光」閱讀系列推廣活動|即日起至12/31|王貫英先生紀念圖書館|
+推廣|「川端町・與書同行」借書加走路換二手書|即日起至12/31|王貫英先生紀念圖書館|
+推廣|「閱讀12+1」借閱推廣活動|即日起至12/31|城中分館|
+推廣|「Dear Santa」聖誕節電子書展暨借閱抽好禮|即日起至12/31|延吉民眾閱覽室|
+推廣|抽出驚喜，樂讀無限！|即日起至12/31|延吉民眾閱覽室|
+推廣|書香集香饗：自助借書贈美食券|即日起至12/31|景新分館|
+推廣|「閱讀集點趣‧自借抽抽樂」自助借書抽獎|即日起至12/31|清江分館|
+推廣|尋找我的夢奇地：閱讀存摺借書換好書|即日起至12/31|清江分館|
+推廣|「馬年來閱讀•心靈好富足」閱讀推廣活動|即日起至12/31|清江分館|
+推廣|「來稻香，享書香」自助借書兌換書|即日起至12/31|稻香分館|
+推廣|存摺集點看好書|即日起至12/31|吉利分館|
+推廣|「愛書馬」借書抽20週年限定貼紙|即日起至12/31|北投分館|
+推廣|「圖書館尋寶趣：趣味尋寶大探險」|即日起至12/31|吉利分館|與永明民眾閱覽室合辦
+推廣|「圖書館尋寶趣：趣味尋寶大探險」|即日起至12/31|永明民眾閱覽室|與吉利分館合辦
+推廣|「冬日集點閱讀趣」閱讀推廣活動|即日起至12/31|吉利分館|與永明民眾閱覽室合辦
+推廣|「冬日集點閱讀趣」閱讀推廣活動|即日起至12/31|永明民眾閱覽室|與吉利分館合辦
+推廣|「悅讀『媒』好協奏曲」手機借書推廣活動|即日起至12/31|西湖分館|
+推廣|年末讀好書˙BINGO抽好禮|12/01-12/14|吉利分館|
+推廣|聖誕限定˙閱讀存摺兌換聖誕盲包|12/02-12/31|北投分館|
+推廣|冬日閱讀提案：開啟E本好書，獲得20周年主題貼紙|12/02-12/31|北投分館|
+展覽|「末日之鐘：倒數85秒的危機」主題書展|12/01-12/31|總館|1 樓書展區
+展覽|「養生保健」主題書展|12/01-12/31|六合分館|
+展覽|「世界麵包旅行」主題書展|12/01-116/02/26|舊莊分館|
+展覽|「工藝x器物x造型x生活美學」館藏特色主題書展|12/01-12/31|三民分館|
+展覽|「走進聖誕的奇幻書國」主題書展|12/01-12/31|廣慈分館|
+展覽|「臺語拉吉歐」主題書展|12/01-12/31|舊莊分館|
+展覽|「故事裡的聖誕節」主題書展|12/04-12/31|民生分館|
+展覽|「從慢老到慢老2.0：不是活得更老而是延長健康中年」主題書展|12/01-12/31|南港分館|
+展覽|聲聲不息：我的閱讀植物誌|12/23-116/03/31|啟明分館|
+展覽|臺北市老照片展：光影裡的城市身世|12/01-12/31|啟明分館|
+展覽|「溫泉」主題書展|12/01-12/31|延平分館|
+展覽|「輪轉台語冊在此」主題書展|12/01-12/31|萬華分館|
+展覽|「臺語冊香味：每週一詞閱讀計畫」鄉土語言書展|12/01-12/31|柳鄉兒童圖書館|
+展覽|「推開書頁的縫隙：穿越平行宇宙」科幻小說主題書展|12/01-12/31|蘭州民眾閱覽室|
+展覽|「鄭明進老師繪本書展」主題書展|12/01-116/01/31|長安分館|
+展覽|「臺灣史館藏特色」主題書展|12/01-12/31|建成分館|
+展覽|「一鍋入魂：暖心料理新手村」主題書展|12/01-12/31|道藩分館|
+展覽|「秋冬漫遊：巴爾幹的魔幻與重生」館藏特色主題書展|12/01-12/31|王貫英先生紀念圖書館|
+展覽|「大自然的節奏：認識24節氣」主題書展|12/01-12/31|景新分館|
+展覽|「玫瑰與戀曲」視聽資料展|11/01-116/01/31|文山分館|
+展覽|館藏特色書展「萬物皆有數」|12/01-12/31|景新分館|
+展覽|「智領未來」AI探索理財主題書展|12/06-12/31|延吉民眾閱覽室|
+展覽|「翻開財經書，預見更好的未來」理財主題書展|12/01-12/05|延吉民眾閱覽室|
+展覽|「養生與生活」主題書展|12/01-12/31|清江分館|
+展覽|「跟著節氣，品讀當季」24節氣主題書展|12/01-12/31|石牌分館|
+展覽|「聽母語，說母語，讀母語」主題書展|12/01-12/31|石牌分館|
+展覽|石牌分館 115 年臺北市老照片巡迴展|12/01-12/20|石牌分館|
+展覽|「月月展輕鬆借：尋找萬物的名字」可外借書展|12/01-12/31|西中分館|
+展覽|「大海我聽你說」主題書展|12/01-12/31|稻香分館|
+展覽|「寶寶的第一本英文硬頁書」主題書展|12/01-12/31|稻香分館|
+展覽|一年四季閱讀祭：飲食文化特展|12/01-12/31|葫蘆堵分館|
+展覽|「臺北不是我的家：看見臺灣族群交融的日常」主題書展|12/01-12/31|葫蘆堵分館|
+展覽|「臺灣兒童圖畫書教父鄭明進」紀念書展|12/01-12/31|石牌分館|
+展覽|「東野圭吾世界」浮動館藏可外借書展|12/01-12/31|石牌分館|
+影片|市圖電影院|每週二18:30起 / 12/01 恨（輔15） / 12/08 超人（護） / 12/15 獵金遊戲（護） / 12/22 佳節大亂套（普） / 12/29 天作之合（普）|總館|B2 演講廳
+影片|親子電影院|每週日10:00起 / 12/06 超人力霸王雅克 THE MOVIE（普） / 12/13 皇家保姆亞瑟（普） / 12/20 汪喵救援隊（普）|總館|8 樓團體欣賞室
+影片|表演藝術同樂會|以下日期09:30起 / 12/12 維塔斯：我母親的歌（演唱會） / 12/19 最後的浪漫：波哥雷里奇（演唱會）|總館|8 樓團體欣賞室
+影片|民生週日來FUN電|14:00起 / 12/06 我的母親（輔12）|民生分館|
+影片|三民週日影展|每週日14:00起 / 12/06 雙面特務（護） / 12/13 點燃生命之海（護） / 12/20 狂徒（輔） / 12/29 墨水心（護）|三民分館|
+影片|週日電影日|每週日14:00起 / 12/06 決戰30分（輔） / 12/13 阿輝的女兒（普） / 12/20 世界異戰（輔） / 12/29 野蠻遊戲（護）|三興分館|
+影片|星期六電影同樂會|每週六14:00起 / 12/05 屁屁偵探：再見親愛的夥伴，屁屁啊（普） / 12/12 電影版妖怪手錶：永遠的朋友（普） / 12/19 威廉.泰納：光之畫家（普）|親子美育數位圖書館|
+影片|週三FUN電影|以下日期14:30起 / 12/02 快樂腳（普） / 12/16 旋風管家劇場版（普） / 12/30 航海王：被詛咒的聖劍（普）|六合分館|
+影片|永春假日電影院|每週日13:30起 / 12/06 心靈鑰匙（普） / 12/13 聽不見的勝利（護） / 12/20 私法居留（輔15） / 12/27 拉普拉斯的魔女（輔12）|永春分館|
+影片|雙連電影院|以下日期14:00起 / 12/13 愛情列車長（普） / 12/27 春去春又來（輔）|建成分館|
+影片|看見長安電影院|每週日14:00起 / 12/06 草地英熊（普） / 12/13 海賊天團（護） / 12/20 哆基朴的天空（普） / 12/27 荷頓奇遇記（普）|長安分館|
+影片|電影萬花筒|每週日14:00起 / 12/06 鬼鄰居（輔） / 12/13 戀夏絮語（普） / 12/20 一日戀人（普） / 12/27 齊木楠雄的災難（普）|萬華分館|
+影片|大直分館假日電影院|每週日14:00起 / 12/06 雞不可失（護） / 12/13 續寫明日照相館（普） / 12/20 她的成功日記（普） / 12/27 北極特快車（普）|大直分館|
+影片|哈特HOT週日電影院|以下日期10:00起 / 12/06 野蠻監獄（輔） / 12/13 用甜酒漱口（護） / 12/27 聽風者（護）|王貫英先生紀念圖書館|
+影片|週六童樂會|以下日期10:00起 / 12/05 快樂腳2（普） / 12/19 貓頭鷹守護神（普）|王貫英先生紀念圖書館|
+影片|銀幕午後：週末FUN電影|14:00起 / 12/19 白狗的最後華爾滋（普）|文山分館|
+影片|文山親子電影院|每週日14:00起 / 12/06 哈利波特：神秘的魔法石（普） / 12/13 琴之森（護） / 12/20 聖誕快遞（普） / 12/27 窗邊的小荳荳（普）|文山分館|
+影片|景新週六FUN電影|以下日期18:00起 / 12/05 奇蹟男孩（普） / 12/19 門徒（輔）|景新分館|
+影片|稻香四季電影院|14:00起 / 12/27 無間道3終極無間（護）|稻香分館|
+影片|內湖FUN電影|10:00起 / 12/20 失控的陪審團（護）|內湖分館|
+影片|清江電影臺|以下日期14:00起 / 12/13 超異能部隊（輔12） / 12/27 幸福剛剛好（護）|清江分館|
+影片|假日電影院|14:00起 / 12/13 春逝（護）|葫蘆堵分館|
+影片|唭哩岸電影院|每月第2、4個週日10:00起 / 12/13 穿越時空愛上妳（普） / 12/27 搖滾天空：約翰藍儂少年時代（輔）|吉利分館|
+影片|西湖週三電影院|每週三18:30起 / 12/02 狗與義大利人禁止進入（普） / 12/09 外星戀（護） / 12/16 皇后復仇中（輔15） / 12/23 跳越時空的愛|西湖分館|
+影片|安可電影院|以下日期18:30起 / 12/10 一首Punk歌救地球（輔） / 12/24 34街的奇蹟（普） / 12/31 光（普）|西湖分館|
+影片|心視界假日電影院|以下日期14:00起 / 12/06 第一夫人的逆襲（普） / 12/20 鄰家特務（護）|天母分館|
+研習|萬興里親子讀經班★|每週五19:30-20:45（12/25停課）|萬興分館|
+研習|稻香英語讀書會：兒童班|每月第1、3個週二17:30-18:30|稻香分館|
+研習|親子讀經讀書會|每週三19:00-21:00|稻香分館|
+故事|林老師說故事|每週六14:30-16:00|總館|B2 多功能活動室
+故事|QBABY雙語故事時間|單週週五10:30-11:00|總館|B2 多功能活動室
+故事|小小世界兒童英語故事時間|每週日10:00-11:30|總館|B2 多功能活動室
+故事|嬰幼兒故事時間|第2、4個週六10:00、11:00 兩場|總館|B2 階梯教室
+故事|親子悅讀趣|12/05（六）10:30-11:10|親子美育數位圖書館|
+故事|兒童英語故事時間|第1、3週週六10:00-11:30|永春分館|
+故事|FUN輕鬆！週日英語故事時間|第4週週日10:30-12:00|民生分館|
+故事|熊寶貝英語說故事|第2、4週週六10:30-12:00|中崙分館|
+故事|歡喜閱讀ABC兒童英語樂園|雙週週日10:30-12:00|三民分館|
+故事|兒童英語故事時間|第1週週六10:30-12:00|萬華分館|
+故事|Happy Storytime兒童英語故事時間|第2、4週週日10:00-11:30|大同分館|
+故事|ABC故事時間|第1週週六10:00-11:30|長安分館|
+故事|SayHello英語故事時間|第3週週日14:30-16:00|建成分館|
+故事|兒童英語故事時間|第4週週日14:30-16:00|景新分館|
+故事|林老師說故事（臺語）|12/05（六）14:30-16:00|景新分館|
+故事|啄木鳥英語說故事|第2、4週週六10:30-12:00|王貫英先生紀念圖書館|
+故事|英語說故事|第2、4週週日14:30-16:00|城中分館|
+故事|Sunny的故事花園：讀童書．說英語|第1週週六14:30-16:00|萬興分館|
+故事|夏綠蒂兒童英語故事時間|第3週週日10:30-12:00|景美分館|
+故事|Story Time英語故事時間|第2、4週週日10:30-12:00|力行分館|
+故事|Reading Rainbow兒童英語故事時間|第1個週日10:00-11:30|道藩分館|
+故事|班比英語故事時間|第4週週日14:30-16:00|西湖分館|
+故事|兒童英語故事時間|第2、4週週日14:30-16:00|天母分館|
+故事|瑞比特英語故事樂園|第3週週日14:30-16:00|吉利分館|
+故事|小葫蘆兒童英語故事時間|第1、3週週日14:30-16:00|葫蘆堵分館|
+故事|白鷺鷥英語故事時間|第4週週日14:30-16:00|內湖分館|
+故事|夢奇地兒童英語故事時間|第2、4週週日10:30-11:30|東湖分館|
+研習|成人書法班|每週一09:00-12:00|永春分館|
+研習|日本文化研習班基礎班★|每週三14:50-15:50（至12/09）|民生分館|
+研習|日本文化研習班進階班★|每週一14:50-15:50（至12/07）|民生分館|
+研習|「玩拼布」手作研習班|每週三09:30-12:00（至12/09）|清江分館|
+研習|「指尖上的書香」銀髮族電子書輕鬆讀|12/21（一）14:00-15:00|清江分館|
+讀書會|喜閱讀書會|第2、4個週二10:00-12:00|總館|11 樓研習教室
+讀書會|布瓜兒童閱讀帶領人讀書會★|第1個週二09:00-12:00、14:00-17:00|總館|11 樓研習教室
+讀書會|COSMOS日文讀書會|第2、4個週四09:30-11:30|總館|11 樓研習教室
+讀書會|Moviechat讀書會|每月第1個週二13:00-15:30|永春分館|
+讀書會|松香讀書會|每月第2個週二14:00-15:30|永春分館|
+讀書會|愛麗絲英文讀書會|每週二09:30-12:00|永春分館|
+讀書會|閩南語讀書會|每月最後一週週六09:00-12:00|永春分館|
+讀書會|喜悅讀書會|每月第2週週六14:00-15:30|永春分館|
+讀書會|漫畫家讀書會★|12/12（六）14:30-17:00|中崙分館|
+讀書會|明盲讀書會|第2、4週週六09:30-11:30|啟明分館|
+讀書會|漁樵詩詞吟唱班|每週二18:50-20:50|三民分館|
+讀書會|每月一書讀書會|每月第1、3個週五09:30-12:00|中崙分館|
+讀書會|英文讀書會|每週六10:00-12:00|六合分館|
+讀書會|心靈捕手讀書會|每週二09:00-11:00|六合分館|
+讀書會|英語會話讀書會|每週五15:00-17:00|六合分館|
+讀書會|單人舞讀書會|每月第1、3、4週週五10:00-12:00|三興分館|
+讀書會|日語同好讀書會|隔週二13:30-16:30|三興分館|
+讀書會|彩虹讀書會|每週一14:00-17:00|三興分館|
+讀書會|HAPPY讀書會|每週二09:30-11:30|三興分館|
+讀書會|欣園媽媽讀書會|第2週週五09:00-12:00|長安分館|
+讀書會|大師讀書會|每月第2個週四09:30-12:00|長安分館|
+讀書會|台語交流讀冊讀書會|每月第3週週四18:30-20:30|長安分館|
+讀書會|魅力文史讀書會|第2、4個週三18:30-20:30|大同分館|
+讀書會|大同樂齡日文讀書會|每週四14:00-16:00|大同分館|
+讀書會|雙連2410讀書會|每月第2個週四10:00-12:00|建成分館|
+讀書會|素直樂樂讀書會|12/11、12/18（五）10:00-12:00|王貫英先生紀念圖書館|
+讀書會|永心讀書會|12/06（日）10:00-12:00|王貫英先生紀念圖書館|
+讀書會|國際商務英語讀書會★|每月第1、3週週五19:00-21:00|王貫英先生紀念圖書館|
+讀書會|快樂讀書會|每月第1、3週週五09:30-12:00|城中分館|
+讀書會|文山四季讀書會|每月第1、3週週三14:00-16:00|文山分館|
+讀書會|文山之星英語讀書會|每月第1、3週週五19:00-20:30|文山分館|
+讀書會|愛閱親職讀書會|每週四09:00-11:00|道藩分館|
+讀書會|道藩英語讀書會|每月第2、4週週三19:00-21:00|道藩分館|
+讀書會|祥祥英語讀書會|每週五19:00-21:00|道藩分館|
+讀書會|力行英文讀書會|每週一09:30-11:30|力行分館|
+讀書會|蒲公英讀書會|每週二09:30-11:30|景美分館|
+讀書會|楓香讀書會|每月第2、4個週四10:30-12:00|北投分館|
+讀書會|圓緣婦女讀書會|第3週週五14:00-16:00|內湖分館|
+讀書會|書聲讀書會|第4週週三19:00-21:00|內湖分館|
+讀書會|生活英語互動讀書會|每週四19:00-21:00|內湖分館|
+讀書會|中國經典讀書會|每月第1、3週週二19:30-21:00|內湖分館|
+讀書會|日文文法讀書會|每週一15:00-17:00|天母分館|
+讀書會|日語小說讀書會|每週二09:30-12:00|天母分館|
+讀書會|中文讀書會|每週二14:00-16:00|天母分館|
+讀書會|英文讀書會|每週五09:30-11:30|天母分館|
+讀書會|日文時事讀書會|每週一09:30-11:30|天母分館|
+讀書會|英文聊天室|每週五13:30-15:00|天母分館|
+讀書會|清江讀書會|每週四10:00-12:00|清江分館|
+讀書會|清江英文讀書會|每週五18:50-20:50|清江分館|
+讀書會|稻香中文讀書會|每週三09:00-11:00|稻香分館|
+讀書會|稻香英語讀書會：成人班|每月第1、3個週二18:45-20:15|稻香分館|
+讀書會|OPEN讀書會|每週一09:30-11:00|吉利分館|
+讀書會|天文學觀星讀書會★|每週五09:30-11:30|士林分館|
+讀書會|Happy Life投資理財讀書會★|每週一09:30-11:30|士林分館|
+讀書會|逗陣讀書會|每週二13:30-16:30|石牌分館|`;
+const ACT_ALL=[['林老師說故事','每週六 14:30–16:00，各分館與龍華民眾閱覽室（啟明、松山除外，木柵暫停）'],['「第90梯次好書大家讀」主題書展','12/01–12/31，總館、各分館及民眾閱覽室']];
+/* 首頁「藝文活動」最新消息 [日期, 標題, 文章代碼] */
+const NEWSEV=[['12/03','太陽圖書館「茶香相遇、以茶入香」身心靈講座','9D3F5551D9EEFE81'],['12/02','大直分館12月假日電影院','F2F2677CBFEE147B'],['12/02','三民週日影展：Sunday Movies','DACE22415044ECFF'],['12/01','建成分館「Open book期末考」圖書館利用教育有獎徵答活動','FA0753A9D8495331'],['12/01','【情緒探險隊來了！】SEL社會情緒學習特展','443399418CD3FBC6'],['12/01','萬興分館「SEL情緒小學堂」書展：翻閱繪本讀懂心情','DC130773F27CDA2D'],['12/01','吉利分館 & 永明民閱「冬日閱讀集點趣」閱讀推廣活動','09B3EC7A21421D4A'],['12/01','圖書館年度10大字．選字集章應援季','D51A7425BEDDE9C3'],['12/01','民生分館「民生尋寶記」一起來尋找圖書館裡的寶藏','1CC02CBD066FAD86'],['12/01','北市圖書車年度壓軸登場，12/5 前進臺灣閱讀節','87EC81A0EF7C2051'],['12/01','民生分館「準備好的環境，準備好的大人」親子講座','3E613CC612F3CB58'],['12/01','「第90梯次好書大家讀」主題書展','E6F81DF976A242AC'],['12/01','總館「末日之鐘：倒數85秒的危機」熱門主題書展','359DEF56DD312536'],['12/01','萬華分館12月假日電影院','83F6B08B0E1977DF'],['12/01','總館視聽室12月電影賞析講座','D9381A289BD4394E'],['12/01','總館視聽室12月週末電影賞析講座','AFE8C5BC4FC102E9'],['12/01','六合分館「閱讀騎遇記」主題書展（12月養生保健）','AB3586FD0552C5EE'],['11/26','總館小小世界「咚咚！打開日文繪本之門」日文故事時間','05ABBE1CCA91607D'],['11/25','景美分館12月Fun輕鬆電影院「雪山追跡」','FA2CEBC574584738'],['11/25','城中分館「悅讀1+7」借閱抽獎活動','9AB9EEC65CBD67E8'],['11/25','王貫英紀念圖書館「洄流閱讀・冬至平安」樂齡閱讀活動','14E60FCB82D781A3'],['11/25','總館「書蟲出任務：數位尋寶大冒險」電子書推廣活動','377E439ACF000AE4'],['11/25','舊莊分館「世界麵包旅行」主題書展','12CFDC34B9BA8D01'],['11/25','大同分館「小小館員過聖誕」林老師說故事活動','652C1A5E71CC5422'],['11/25','清江分館12月「清江電影臺」','C308FBF7E0918688'],['11/25','親子美育數位圖書館「星期六電影同樂會」','485DBA0AD4678C85'],['11/25','王貫英先生紀念圖書館12月哈特HOT週日電影院','B9E4314639874D62'],['11/25','王貫英先生紀念圖書館12月「週六童樂會」兒童影片','23F19B205664FC71'],['11/25','吉利分館12月「唭哩岸電影院」','75A59C87F281154F'],['11/25','永春分館「AI影片輕鬆做，真假訊息看得懂」防詐實戰課','BC3AF27EF884523F'],['11/24','舊莊分館 12/5 市民生活講座「火災了怎麼辦」桌遊體驗','BFB881DE53F7DF24'],['11/23','民生分館「紙上聖誕派對」親子講座','62B8219281D3B08C'],['11/23','建成分館12月「雙連電影院」','0D7587617A586EC2'],['11/22','文山分館「銀幕午後：週末FUN電影」12月節目表','86AC7A64BD533FE1'],['11/22','總館每月一書講座：蔡政修《古生物學家在幹嘛》','F4D276DB9D8903B1'],['11/20','葫蘆堵分館講座「別讓假健康訊息騙走退休金！」','F2DDA641F4A569DF'],['11/20','王貫英先生紀念圖書館養生功講座「解脫束縛的兩把金鑰」','10ED2383ECBC4D1E'],['11/18','道藩分館「古人有梗！成語大解密」線上系列講座（二）','D6309181151D8355'],['11/18','建成分館「歡樂聖誕趴」說故事特別活動','68AC19A7DCC46020'],['11/17','天母分館「輕旅西歐・書香漫遊」自助借書兌獎及抽獎（至12/31）','713292A4A7DD4D2D'],['11/16','總館「冬季養生與穴位按摩」市民生活講座','8C78B1365BD9D283'],['11/15','石牌分館「臺灣兒童圖畫書教父鄭明進」紀念書展','7E75610A668A72A1'],['11/15','總館作家與讀者有約講座《傳承財富不留紛爭》','3FE43238301C4140'],['11/13','清江分館「親子共讀工作坊」','374DF53701D1BD4D'],['11/12','稻香分館「大海，我聽你說」主題書展','39473AB6328B9DD3'],['11/12','啟明分館「臺北市老照片展：光影裡的城市身世」','835D442DBED2A4E5'],['11/11','西湖分館 12/12 愛樂賞析講座：音樂中的萌寵','CE23B7B6370804B2'],['11/10','景新分館《週六Fun電影》11–12月「冬夜微光」影展','E447D3CAC0A6DAAD'],['11/09','建成分館「借書答題抽抽樂2」館特書展暨有獎徵答','92E836F1519BB8E7'],['11/09','葫蘆堵分館12月市民假日電影院：春逝','89A71019B77EB824'],['11/06','永春分館「成為自己：LGBTQ+人物生命故事」主題書展','CA9B4CBEA258F1FB'],['11/06','大同分館「聖誕閱讀同樂會」閱讀推廣活動','D5690412A40D16E4'],['11/06','大同分館「感恩聖誕：身心障礙友善」館藏特色主題書展','AF54D5E5811A26E2'],['11/02','民生分館「週日來FUN電」','7AFFC299F7E49561'],['11/01','北投分館「三國演義異常調查司書」探索圖書館的秘密','717095AD399B65C9'],['11/01','文山分館「玫瑰與戀曲」愛情主題視聽資料展','714D495C816FF585'],['11/01','西園分館「秋冬 CHOOSE ONE!」閱讀生活趣味票選','C2EDA07B7F7AF1BA']];
+const KIND={'講座':'講座','推廣':'活動','展覽':'書展','影片':'電影','研習':'研習','故事':'說故事','讀書會':'讀書會'};
+/* 名稱對應 */
+const CORE=[];ISLANDS.forEach((I,i)=>I.b.forEach((b,bi)=>{const c=b.n.replace(/(先生紀念圖書館|紀念圖書館|分館替代服務處|分館|民眾閱覽室|兒童圖書館|數位圖書館|智慧圖書館|借還書工作站|圖書館)$/,'');CORE.push({c,i,bi,n:b.n})}));CORE.sort((a,b)=>b.c.length-a.c.length);
+function placeToBranch(p){if(/各分館/.test(p))return null;const m=CORE.find(x=>p.startsWith(x.n)||p.startsWith(x.c));return m?m.n:null}
+function titleToBranch(t){if(/^總館|總館[「《視]/.test(t))return'總館';for(const x of CORE){if(x.n==='總館')continue;if(t.includes(x.n))return x.n;const re=new RegExp(x.c+'(分館|民眾閱覽室|民閱|先生紀念|紀念圖書館|兒童圖書館|數位圖書館|智慧圖書館|圖書館|週日影展)');if(re.test(t))return x.n}return null}
+/* 日期 */
+const ymd=(y,m,d)=>y+'-'+pad(m)+'-'+pad(d);
+function rocY(s){const n=+s;return n>1900?n:n+1911}
+function parseRange(w){let m=w.match(/(?:(\d{3})\/)?(\d{1,2})\/(\d{1,2})\s*[-至]\s*(?:(\d{3})\/)?(\d{1,2})[\/-](\d{1,2})/);if(m){const y1=m[1]?rocY(m[1]):(+m[2]>ACT_YM[1]?ACT_YM[0]-1:ACT_YM[0]),y2=m[4]?rocY(m[4]):ACT_YM[0];return[ymd(y1,+m[2],+m[3]),ymd(y2,+m[5],+m[6])]}
+  m=w.match(/即日起至(?:(\d{3})\/)?(\d{1,2})\/(\d{1,2})/);if(m)return[ymd(ACT_YM[0],ACT_YM[1],1),ymd(m[1]?rocY(m[1]):ACT_YM[0],+m[2],+m[3])];return null}
+function parseDays(w){const out=[];const re=/(?:^|[\s、])(\d{1,2})\/(\d{1,2})(?:（.）)?\s*([^/、]*)/g;let m;while((m=re.exec(w))){const mo=+m[1],d=+m[2];if(mo<1||mo>12||d<1||d>31)continue;out.push({d:ymd(mo>ACT_YM[1]+1?ACT_YM[0]-1:ACT_YM[0],mo,d),md:pad(mo)+'/'+pad(d),label:m[3].replace(/^\d{2}:\d{2}(-\d{2}:\d{2})?/,'').trim()})}return out}
+/* 建立活動索引 */
+const ACTS=[];
+MT.split('\n').forEach(line=>{const [k,t,w,p,info]=line.split('|');const n=placeToBranch(p);if(!n)return;
+  const reg=/★/.test(t);const title=t.replace(/★/g,'').trim();const kind=KIND[k]||k;
+  const range=k==='展覽'||k==='推廣'?parseRange(w):null;
+  const head=w.split(' / ')[0];const time=(head.match(/\d{2}:\d{2}(?:-\d{2}:\d{2})?/)||[''])[0];
+  let days=[];if(k==='影片')days=parseDays(w.split(' / ').slice(1).join(' / '));else if(!range&&/\d{1,2}\/\d{1,2}/.test(w)&&!/至\d{1,2}\/\d{1,2}/.test(w))days=parseDays(w);
+  const recur=!range&&!days.length;
+  ACTS.push({n,kind,title,when:w,head,time,info:info||'',reg,range,days,recur,src:'m'})});
+NEWSEV.forEach(([d,t,s])=>{const n=titleToBranch(t);ACTS.push({n,kind:'消息',title:t,when:d,news:d,s,src:'n'})});
+const evFor=n=>ACTS.filter(a=>a.n===n);
+/* 依今天排序與篩選 */
+function actView(a,t){const today=t.ymd;
+  if(a.src==='n')return{show:true,rank:3,sort:'z'+a.news,label:'官網消息 '+a.news};
+  if(a.range){if(today>a.range[1])return{show:false};const started=today>=a.range[0];return{show:true,rank:started?1:0,sort:(started?'b':'a')+a.range[1],label:(started?'進行中・至 ':a.range[0].slice(5).replace('-','/')+' 起・至 ')+a.range[1].slice(5).replace('-','/')+(a.range[1].slice(0,4)!==String(t.y)?'（'+a.range[1].slice(0,4)+'）':'')}}
+  if(a.days.length){const next=a.days.filter(x=>x.d>=today);if(!next.length)return{show:false};const x=next[0];const isToday=x.d===today;
+    return{show:true,rank:0,sort:'a'+x.d,label:(isToday?'今天':x.md)+(a.time?' '+a.time:'')+(a.kind==='電影'&&x.label?'・'+x.label:''),more:a.kind==='電影'&&next.length>1?'本月還有 '+(next.length-1)+' 場':'',today:isToday}}
+  return{show:true,rank:2,sort:'c'+a.title,label:a.when}}
+function actsFor(n,t){return evFor(n).map(a=>({a,v:actView(a,t)})).filter(x=>x.v.show).sort((p,q)=>p.v.rank-q.v.rank||(p.v.sort<q.v.sort?-1:1))}
+function upcomingCount(n,t){return actsFor(n,t).filter(x=>x.a.src==='m'&&x.v.rank<=1).length}
+
+/* 座標：OpenStreetMap Nominatim（2026-12-03），用來估算距離 */
+const GEO={"總館":[25.02924,121.53833],"王貫英先生紀念圖書館":[25.02264,121.52384],"城中分館":[25.04014,121.53091],"南機場借還書工作站":[25.02587,121.50811],"道藩分館":[25.02167,121.54396],"大安分館":[25.0153,121.55122],"延吉民眾閱覽室":[25.03646,121.55514],"成功民眾閱覽室":[25.0254,121.54535],"龍安民眾閱覽室":[25.02857,121.52936],"中山分館":[25.06447,121.5336],"長安分館":[25.05023,121.52098],"大直分館":[25.08186,121.54669],"恆安民眾閱覽室":[25.06369,121.5273],"民生分館":[25.05694,121.55146],"三民分館":[25.0592,121.56285],"中崙分館":[25.04845,121.54601],"啟明分館":[25.06234,121.55273],"永春分館":[25.0431,121.57755],"三興分館":[25.02902,121.56105],"六合分館":[25.02434,121.56884],"廣慈分館":[25.03791,121.58227],"松山分館替代服務處":[25.04789,121.57385],"葫蘆堵分館":[25.08234,121.51081],"天母分館":[25.12347,121.53316],"士林分館":[25.09653,121.5228],"李科永紀念圖書館":[25.096,121.53101],"北投分館":[25.13642,121.50625],"稻香分館":[25.14095,121.48884],"石牌分館":[25.11314,121.52267],"清江分館":[25.12758,121.50692],"吉利分館":[25.11921,121.50844],"永明民眾閱覽室":[25.11832,121.51757],"秀山民眾閱覽室":[25.14559,121.49318],"陽明借還書工作站":[25.11877,121.51512],"關渡宮借還書工作站":[25.1203,121.46709],"內湖分館":[25.0694,121.58906],"東湖分館":[25.0673,121.61266],"西湖分館":[25.07868,121.57724],"西中分館":[25.08501,121.56664],"南港分館":[25.05485,121.60866],"舊莊分館":[25.03719,121.62387],"親子美育數位圖書館":[25.03938,121.61742],"龍華民眾閱覽室":[25.04755,121.58691],"北原會館借還書工作站":[25.05589,121.59405],"景美分館":[25.00362,121.53628],"木柵分館":[24.98859,121.56918],"永建分館":[24.9876,121.55061],"萬興分館":[24.98874,121.57682],"文山分館":[25.00151,121.55147],"力行分館":[24.97963,121.55642],"景新分館":[24.99001,121.54208],"安康民眾閱覽室":[24.98781,121.56079],"萬芳民眾閱覽室":[25.00222,121.56922],"延平分館":[25.05922,121.51207],"大同分館":[25.07427,121.5133],"建成分館":[25.05692,121.51645],"蘭州民眾閱覽室":[25.06587,121.51835],"龍山分館":[25.03856,121.50242],"東園分館":[25.02781,121.49583],"西園分館":[25.03218,121.50174],"萬華分館":[25.02781,121.49583],"柳鄉兒童圖書館":[25.028,121.48927],"東區地下街智慧圖書館":[25.04149,121.54577],"松山機場智慧圖書館":[25.06326,121.55157],"太陽圖書館":[25.02476,121.50365],"百齡智慧圖書館":[25.08618,121.51824],"古亭智慧圖書館":[25.02543,121.51052],"社子島智慧圖書館":[25.1061,121.47462]};
+const MRT=[["中山",25.05296,121.51938],["中山國中",25.06077,121.54417],["中山國小",25.06289,121.52455],["中正紀念堂",25.03615,121.5166],["信義安和",25.03324,121.55277],["內湖",25.0835,121.59454],["公館",25.01304,121.53623],["六張犁",25.02383,121.55312],["劍南路",25.08474,121.55573],["劍潭",25.08417,121.52495],["動物園",24.99814,121.57947],["北投",25.13183,121.49865],["北門",25.0492,121.51028],["南京三民",25.05136,121.56283],["南京復興",25.05238,121.54413],["南港",25.05221,121.60716],["南港展覽館",25.05533,121.61785],["南港軟體園區",25.05997,121.61603],["古亭",25.02679,121.52269],["台北101／世貿",25.03309,121.56413],["台北小巨蛋",25.05157,121.55118],["台北車站",25.04747,121.51822],["台大醫院",25.04172,121.51613],["台電大樓",25.02087,121.52798],["唭哩岸",25.12087,121.50523],["善導寺",25.04487,121.52272],["國父紀念館",25.04148,121.55898],["圓山",25.07176,121.5202],["士林",25.09367,121.52618],["大安",25.03278,121.54359],["大安森林公園",25.03321,121.53419],["大橋頭",25.06274,121.51362],["大湖公園",25.08395,121.60185],["大直",25.08026,121.54802],["奇岩",25.12666,121.50071],["小南門",25.03532,121.51117],["市政府",25.04097,121.56532],["後山埤",25.04474,121.58232],["復興崗",25.13753,121.4853],["忠孝復興",25.04175,121.54262],["忠孝敦化",25.04153,121.5524],["忠孝新生",25.04235,121.53222],["忠義",25.13094,121.47316],["文德",25.07862,121.58518],["新北投",25.13692,121.50258],["昆陽",25.05056,121.59379],["明德",25.10984,121.51878],["景美",24.99274,121.5409],["木柵",24.99825,121.57318],["東湖",25.06664,121.61351],["東門",25.03363,121.52962],["松山",25.04962,121.57746],["松山機場",25.06334,121.55152],["松江南京",25.05194,121.53201],["民權西路",25.06202,121.5197],["永春",25.04088,121.5757],["港墘",25.0801,121.57524],["石牌",25.11542,121.51469],["科技大樓",25.02615,121.54355],["芝山",25.10254,121.52015],["萬芳社區",24.99861,121.56804],["萬芳醫院",24.99941,121.55815],["萬隆",25.00147,121.53983],["葫洲",25.07282,121.60717],["行天宮",25.06074,121.53314],["西湖",25.08207,121.56787],["西門",25.04244,121.50864],["象山",25.03264,121.5698],["辛亥",25.00546,121.55702],["關渡",25.12555,121.46719],["雙連",25.05753,121.51891],["麟光",25.01851,121.55874],["龍山寺",25.03514,121.4999]];
+const DIST={"中正區":[25.02852,121.51835],"大同區":[25.06407,121.51504],"中山區":[25.06506,121.53214],"松山區":[25.05804,121.55292],"大安區":[25.0283,121.54416],"萬華區":[25.02985,121.49812],"信義區":[25.03645,121.57271],"士林區":[25.09844,121.51511],"北投區":[25.1267,121.5029],"內湖區":[25.0751,121.5864],"南港區":[25.04697,121.60618],"文山區":[24.99219,121.55699]};
 
 /* ================= 3D ================= */
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -523,6 +827,7 @@ function buildIsland(I,i){
   else{for(let k=0;k<3;k++){const a=k/3*Math.PI*2+off+.5;slots.push([Math.cos(a)*1.05,Math.sin(a)*1.05])}const m=n-3;for(let k=0;k<m;k++){const a=k/m*Math.PI*2+off;slots.push([Math.cos(a)*2.95,Math.sin(a)*2.95])}}
   const sc=n>6?.66:n>4?.8:1;
   const isl={g,i,x,z,lamps:[],lift:0};
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(HEXR*1.06,.22,8,6),new THREE.MeshBasicMaterial({color:0xFFD24A,transparent:true,opacity:.75}));halo.rotation.x=Math.PI/2;halo.rotation.z=Math.PI/6;halo.position.y=.35;halo.visible=false;g.add(halo);isl.halo=halo;
   I.b.forEach((b,bi)=>{const [sx,sz]=slots[bi];const bld=building(b,bi,i);bld.scale.setScalar(sc);bld.position.set(sx,TOP,sz);
     bld.rotation.y=n===1?.6:Math.atan2(sx,sz);bld.traverse(o=>{o.userData.branch=bi});g.add(bld);isl.lamps.push(bld.userData)});
   let placed=0,tries=0;const want=n===1?10:n>6?3:6;
@@ -563,10 +868,17 @@ function building(b,bi,i){
       for(let k=0;k<3;k++){const bk=new THREE.Mesh(new THREE.BoxGeometry(.12,.42+k*.05,.3),mat(ROOFS[(bi+k+i)%7]));bk.position.set(w/2+.12+k*.13,.22,dp/2-.2);bk.rotation.z=k===2?-.25:0;bk.castShadow=true;B.add(bk)}}
     lampY=h+1.05;
   }
-  if(evFor(name).length){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1,5),mat(0x5a3a26));pole.position.set(-.7,lampY-.2,0);B.add(pole);
+  if(upcomingCount(name,nowT())){const pole=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1,5),mat(0x5a3a26));pole.position.set(-.7,lampY-.2,0);B.add(pole);
     const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(.55,-.18);sh.lineTo(0,-.36);const pen=new THREE.Mesh(new THREE.ShapeGeometry(sh),new THREE.MeshStandardMaterial({color:0xE4572E,side:THREE.DoubleSide}));pen.position.set(-.7,lampY+.28,0);B.add(pen)}
+  if(KIDS[name]){[[0xE4572E,.95,.6],[0x2E86AB,1.2,.25],[0xF2A541,.8,.05]].forEach(([c,x,z])=>{const ball=new THREE.Mesh(new THREE.SphereGeometry(.16,12,10),mat(c));ball.position.set(x,.16,z+.5);ball.castShadow=true;B.add(ball)});
+    const blk=new THREE.Mesh(new THREE.BoxGeometry(.22,.22,.22),mat(0x6BAA75));blk.position.set(1.15,.11,.95);blk.rotation.y=.5;B.add(blk)}
+  if(SENIOR[name]){const bench=new THREE.Group();const seat=new THREE.Mesh(new THREE.BoxGeometry(.8,.06,.26),mat(0x8B5E3C));seat.position.y=.24;bench.add(seat);const back=new THREE.Mesh(new THREE.BoxGeometry(.8,.24,.05),mat(0x8B5E3C));back.position.set(0,.4,-.12);bench.add(back);
+    [-.33,.33].forEach(x=>{const lg=new THREE.Mesh(new THREE.BoxGeometry(.05,.24,.22),mat(0x5a3a26));lg.position.set(x,.12,0);bench.add(lg)});
+    if(SENIOR[name][1]){const hrt=new THREE.Mesh(new THREE.SphereGeometry(.11,10,8),new THREE.MeshStandardMaterial({color:0xE4572E,emissive:0xE4572E,emissiveIntensity:.4}));hrt.position.set(0,.62,-.12);bench.add(hrt)}
+    bench.position.set(-1.05,0,.95);bench.rotation.y=.3;B.add(bench)}
+  const coin=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.06,18),new THREE.MeshStandardMaterial({color:0xF5B921,emissive:0xB07B00,emissiveIntensity:.35,metalness:.4,roughness:.35}));coin.rotation.z=Math.PI/2;coin.position.set(.55,lampY-.05,0);coin.visible=false;B.add(coin);
   const bulbM=new THREE.MeshStandardMaterial({color:0xA0A7A6,emissive:0x000000,roughness:.3});const bulb=new THREE.Mesh(new THREE.SphereGeometry(.2,12,10),bulbM);bulb.position.y=lampY;B.add(bulb);
-  B.userData={b,bulbM,win,bulb};return B;
+  B.userData={b,bulbM,win,bulb,coin};return B;
 }
 function hubPos(i){const I=W3.islands[i];return new THREE.Vector3(I.x,.25,I.z)}
 function buildRoutes(){
@@ -646,6 +958,7 @@ function loop(){
       B.b.position.set(pos.x,Math.sin(t*2+B.u*9)*.05,pos.z);if(nx.distanceTo(pos)>1e-4){B.b.lookAt(nx.x,B.b.position.y,nx.z);B.b.rotateY(-Math.PI/2)}});
   }
   if(W3.quest){const Q=W3.quest;if(!S.paused&&Q.u<1)Q.u=Math.min(1,Q.u+dt*4.5/Q.p.len);const pos=Q.p.curve.getPointAt(Q.u),nx=Q.p.curve.getPointAt(Math.min(1,Q.u+.01));Q.b.position.set(pos.x,.05+Math.sin(t*2.4)*.06,pos.z);if(Q.u<1&&nx.distanceTo(pos)>1e-4){Q.b.lookAt(nx.x,Q.b.position.y,nx.z);Q.b.rotateY(-Math.PI/2)}}
+  W3.islands.forEach(I=>{if(I.halo&&I.halo.visible){I.halo.material.opacity=REDUCE?.7:.45+.35*Math.abs(Math.sin(t*1.6))}I.lamps.forEach(L=>{if(L.coin&&L.coin.visible&&!REDUCE)L.coin.rotation.y=t*1.5})});
   W3.boats.forEach(B=>B.b.visible=S.boats);W3.routes.visible=S.routes;
   W3.routes.children.forEach(l=>{const on=S.sel<0||l.userData.b===S.sel;l.material.opacity=l.userData.b<0?.45:(on?.9:.15)});
   W3.ctl.update();W3.ren.render(W3.scene,W3.cam);
@@ -654,7 +967,7 @@ function loop(){
 /* labels */
 const labEls=[];
 function makeLabels(){const box=document.getElementById('labels');ISLANDS.forEach((I,i)=>{const d=document.createElement('button');d.type='button';d.className='lab';d.id='lab-'+i;
-  d.innerHTML=`<span class="no">${pad(i+1)}</span><span class="od"></span><span>${I.k}</span><span class="fc"></span>`;d.onclick=()=>select(i);box.appendChild(d);labEls.push(d)})}
+  const ic=(I.b.some(b=>KIDS[b.n])?'🧸':'')+(I.b.some(b=>SENIOR[b.n])?'🌿':'');d.innerHTML=`<span class="no">${pad(i+1)}</span><span class="od"></span><span>${I.k}</span>${ic?`<span class="ic">${ic}</span>`:''}<span class="bd"></span><span class="fc"></span>`;d.onclick=()=>select(i);box.appendChild(d);labEls.push(d)})}
 const _v=window.THREE?new THREE.Vector3():null;
 function placeLabels(){if(!S.labels)return;const r=W3.ren.domElement.getBoundingClientRect();
   W3.islands.forEach((I,i)=>{_v.set(I.x,I.g.position.y+(i===0?6.4:3.4),I.z).project(W3.cam);const el=labEls[i];if(_v.z>1){el.style.display='none';return}el.style.display='';
@@ -686,7 +999,7 @@ function tick(){
     el.querySelector('.od').style.background=s.o?SCOL.open:SCOL.closed;el.querySelector('.fc').textContent=(S.filter||S.bookHits)&&fc?fc:'';el.classList.toggle('dim',!!(S.filter||S.bookHits)&&!fc)}});
   $('liveText').innerHTML=`${S.sim==null?'LIVE':'模擬'} <b>${fm(t.min)}</b> · ${o}/${n} 個據點開放中`;
   $('indexMeta').textContent=`14 座島 ／ ${TOTAL} 個服務據點 · ${S.sim==null?'現在':fm(t.min)} ${o} 處開放`;
-  renderList();if(S.sel>=0)renderDetail(S.sel,null,true);if(!$('log').hidden)renderLog();
+  renderList();renderMine();if(S.sel>=0)renderDetail(S.sel,null,true);if(!$('log').hidden)renderLog();
 }
 function rowB(i,bi,b,t){const s=status(b,t);return`<button type="button" class="row" data-i="${i}" data-b="${bi}"><span class="n">${pad(i+1)}</span><span class="t">${esc(b.n)}<small>${esc(b.f?'館藏特色：'+b.f:islName(ISLANDS[i]))}</small></span><span class="c"><span class="st ${s.s}">${esc(s.label)}</span><br>${esc(s.hours)}</span></button>`}
 function renderList(){
@@ -698,6 +1011,8 @@ function renderList(){
   } else if(S.tab==='open'){
     ISLANDS.forEach((I,i)=>I.b.forEach((b,bi)=>{const s=status(b,t);if(!isOpen(s.s)||!hit(I,b))return;html+=rowB(i,bi,b,t)}));
     if(!html)html=`<p class="foot" style="padding:12px 4px">${fm(t.min)} 沒有開放中的據點。東區地下街與松山機場智慧圖書館每天開到午夜，可以切到「白天」看看。</p>`;
+  } else if(S.tab==='act'){
+    html=actTabHTML(t,q);
   } else {
     html+=`<div class="sect" style="margin:4px 2px">依設施找館</div><div class="fchips">${FILTERS.map(([k,l])=>`<button type="button" class="fchip" data-f="${k}" aria-pressed="${S.filter===k}">${esc(l)}</button>`).join('')}</div>`;
     if(S.filter){const lab=FILTERS.find(f=>f[0]===S.filter)[1];let cnt=0,rows='';ISLANDS.forEach((I,i)=>I.b.forEach((b,bi)=>{if(matchF(b,S.filter)&&hit(I,b)){cnt++;rows+=rowB(i,bi,b,t)}}));
@@ -706,7 +1021,7 @@ function renderList(){
   }
   if(!html)html='<p class="foot" style="padding:12px 4px">找不到符合的島或據點，換個關鍵字試試，例如「漫畫」「天文」「萬華」。</p>';
   el.innerHTML=html;
-  el.querySelectorAll('.row').forEach(r=>r.onclick=()=>select(+r.dataset.i,r.dataset.b!=null?+r.dataset.b:null));
+  el.querySelectorAll('.row').forEach(r=>r.onclick=()=>{if(r.classList.contains('arow'))S.actOpen.add(ISLANDS[+r.dataset.i].b[+r.dataset.b].n);select(+r.dataset.i,r.dataset.b!=null?+r.dataset.b:null)});
   el.querySelectorAll('.fchip').forEach(c=>c.onclick=()=>{S.filter=S.filter===c.dataset.f?null:c.dataset.f;tick()});
   const fc=$('fclear');if(fc)fc.onclick=()=>{S.filter=null;tick()};
 }
@@ -715,35 +1030,58 @@ function select(i,bi,keepScroll){
   if(W3.ok&&!keepScroll)focusIsland(i);renderDetail(i,bi);renderList();
   if(innerWidth<=760)$('index').classList.add('min');
 }
+
+S.actOpen=new Set();
+function actRow(x){const a=x.a,v=x.v;const kc='k'+(['講座','書展','電影','活動','說故事','讀書會','研習','消息'].indexOf(a.kind)+1);
+  const inner=`<span class="et ${kc}">${esc(a.kind)}</span><span class="ab"><b>${esc(a.title)}</b>${a.reg?'<em>需報名</em>':''}<span class="aw${v.today?' today':''}">${esc(v.label)}${v.more?'・'+esc(v.more):''}</span>${a.info?`<span class="ai">${esc(a.info)}</span>`:''}${a.src==='m'&&v.rank===0?calLinks(a,v):''}</span>`;
+  return a.src==='n'?`<a class="act" href="${EV_URL+a.s}" target="_blank" rel="noopener">${inner.replace(/<span class="cal">[\s\S]*?<\/span>/,'')}</a>`:`<div class="act">${inner}</div>`}
+function actsHTML(n,focus,t){const list=actsFor(n,t);if(!list.length)return'';
+  const m=list.filter(x=>x.a.src==='m'),nw=list.filter(x=>x.a.src==='n');const soon=m.filter(x=>x.v.rank===0).length;
+  const open=S.actOpen.has(n)||focus;if(focus)S.actOpen.add(n);
+  return`<details class="acts" data-n="${esc(n)}"${open?' open':''}><summary>最新活動 <b>${list.length}</b>${soon?`<span class="soon">${soon} 場即將舉行</span>`:''}</summary>
+   <div class="alist">${m.map(actRow).join('')}${nw.length?`<div class="asub">官網最新消息</div>${nw.slice(0,6).map(actRow).join('')}`:''}</div>
+   <div class="lk"><a href="${MONTHLY_URL}" target="_blank" rel="noopener">12 月藝文活動表 ↗</a></div></details>`}
+function wireActs(root){root.querySelectorAll('details.acts').forEach(d=>d.addEventListener('toggle',()=>{const n=d.dataset.n;if(d.open)S.actOpen.add(n);else S.actOpen.delete(n)}))}
+const NAMEIDX={};ISLANDS.forEach((I,i)=>I.b.forEach((b,bi)=>NAMEIDX[b.n]=[i,bi]));
+function actTabHTML(t,q){const rows=[];ACTS.forEach(a=>{if(a.src!=='m')return;const v=actView(a,t);if(!v.show||v.rank!==0)return;if(q&&!(a.title+a.n+a.info+a.kind).includes(q))return;
+    const d=a.days.length?a.days.find(x=>x.d>=t.ymd).d:a.range[0];rows.push({a,v,d})});
+  rows.sort((p,q2)=>p.d<q2.d?-1:p.d>q2.d?1:(p.v.label<q2.v.label?-1:1));
+  if(!rows.length)return'<p class="foot" style="padding:12px 4px">找不到符合的近期活動，換個關鍵字試試，例如「電影」「親子」「英語」。</p>';
+  let html='',cur='';const dn=['日','一','二','三','四','五','六'];
+  rows.slice(0,80).forEach(r=>{if(r.d!==cur){cur=r.d;const wd=new Date(Date.UTC(+r.d.slice(0,4),+r.d.slice(5,7)-1,+r.d.slice(8))).getUTCDay();html+=`<div class="sect" style="margin:10px 2px 2px">${r.d===t.ymd?'今天・':''}${r.d.slice(5).replace('-','/')}（${dn[wd]}）</div>`}
+    const [i,bi]=NAMEIDX[r.a.n];html+=`<button type="button" class="row arow" data-i="${i}" data-b="${bi}"><span class="et k${['講座','書展','電影','活動','說故事','讀書會','研習'].indexOf(r.a.kind)+1}">${esc(r.a.kind)}</span><span class="t">${esc(r.a.title)}<small>${esc(r.a.n)}・${esc(r.v.label.replace(/^今天|^\d{2}\/\d{2}/,'').replace(/^ /,''))}</small></span><span class="c">${r.a.reg?'需報名':''}</span></button>`});
+  return`<p class="foot" style="margin:4px 2px">接下來的講座、電影、說故事與研習，共 ${rows.length} 場。點一場就飛到那座島。</p>`+html}
 function itemHTML(b,k,bi,t){
   const st=status(b,t);const c=CLOSURE[b.n];
   const note=[NOTE[b.n],c&&t.ymd<c[0]?`${c[0].slice(5).replace('-','/')} 起因${c[2]}閉館，至 ${c[1].replace(/-/g,'/')}。`:'',b.night?'夜間智慧圖書館：週二至週六 17:00–21:00 無館員，自助借還，辦證改視訊。':'',b.seat?'自修室可線上預約座位。':''].filter(Boolean);
-  const ev=evFor(b.n);const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.a.replace(/（.*?）/g,''));
+  const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(b.a.replace(/（.*?）/g,''));
   const amen=[...b.s].map(ch=>AM[ch]).filter(Boolean);
   return`<div class="bitem" id="bi-${k}"${bi===k?' style="border-color:var(--roof);box-shadow:0 0 0 1px var(--roof)"':''}>
     <div class="top"><b>${esc(b.n)}</b><span class="st ${st.s}">${esc(st.label)}</span></div>
     ${b.f?`<div class="th">館藏特色：${esc(b.f)}</div>`:''}
+    ${KIDS[b.n]||SENIOR[b.n]?`<div class="spec">${KIDS[b.n]?`<div class="sp kids"><b>🧸 兒童遊戲</b>${esc(KIDS[b.n])}</div>`:''}${SENIOR[b.n]?`<div class="sp sen"><b>${SENIOR[b.n][1]?'🌿 樂齡中心・❤️ 可量血壓':'🌿 樂齡中心'}</b>${esc(SENIOR[b.n][0])}<small>${esc(SENIOR_NOTE)} <a href="${SENIOR_URL}" target="_blank" rel="noopener">樂齡中心網站 ↗</a></small></div>`:''}</div>`:''}
+    ${meButtons(b)}
     ${st.hours?`<div class="hr">今日 ${esc(st.hours)}</div>`:''}
     <dl class="kv"><dt>地址</dt><dd>${esc(b.a)}</dd><dt>電話</dt><dd class="mono">${esc(fmtTel(b.t))}</dd></dl>
     ${amen.length?`<div class="amen">${amen.map(a=>`<span${S.filter&&AM[S.filter]===a?' class="on"':''}>${esc(a)}</span>`).join('')}</div>`:''}
     ${b.n.includes('FastBook')?`<ul class="sites">${FASTBOOK.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}
     ${note.map(x=>`<div class="nt">${esc(x)}</div>`).join('')}
-    ${ev.length?`<div class="evs">${ev.slice(0,3).map(e=>`<a href="${EV_URL+e[4]}" target="_blank" rel="noopener"><span class="et">${esc(e[2])}</span>${esc(e[3])} ↗</a>`).join('')}</div>`:''}
+    ${actsHTML(b.n,bi===k,t)}
     <div class="lk">${b.n.includes('FastBook')?'':`<a href="${map}" target="_blank" rel="noopener">地圖 ↗</a>`}<a href="https://book.tpml.edu.tw/" target="_blank" rel="noopener">館藏查詢 ↗</a>${b.seat?'<a href="https://seat.tpml.edu.tw/sm/" target="_blank" rel="noopener">座位預約 ↗</a>':''}</div></div>`;
 }
 function renderDetail(i,bi,soft){
   if(soft&&$('detail').dataset.mode==='book')return;$('detail').dataset.mode='';
   const I=ISLANDS[i],t=nowT(),s=islandStats(i,t),el=$('detail');el.hidden=false;
   const prevScroll=soft&&el.querySelector('.db')?el.querySelector('.db').scrollTop:0;
-  const evN=I.b.reduce((a,b)=>a+evFor(b.n).length,0);
+  const evN=I.b.reduce((a,b)=>a+actsFor(b.n,t).filter(x=>x.a.src==='m').length,0);
   el.innerHTML=`<button class="x" type="button" id="dx" aria-label="關閉">×</button>
    <div class="dh"><div class="eyebrow">Island ${pad(i+1)} · ${esc(I.area||I.k)}</div><h3>${esc(islName(I))}</h3><div class="tag">${esc(I.tag)}</div>
-   <div class="chips"><span class="chip"><span class="od" style="background:${s.o?SCOL.open:SCOL.closed}"></span>${s.n?`${s.o}/${s.n} 開放中`:'自助站點'}</span><span class="chip">${I.b.length} 個據點</span>${evN?`<span class="chip">⚑ ${evN} 則近期活動</span>`:''}</div></div>
+   <div class="chips"><span class="chip"><span class="od" style="background:${s.o?SCOL.open:SCOL.closed}"></span>${s.n?`${s.o}/${s.n} 開放中`:'自助站點'}</span><span class="chip">${I.b.length} 個據點</span>${evN?`<span class="chip">⚑ 本月 ${evN} 項活動</span>`:''}</div></div>
    <div class="db"><div class="sect">據點與服務</div>${I.b.map((b,k)=>itemHTML(b,k,bi,t)).join('')}
    <div class="sect">通借通還</div><p class="th" style="margin:0">各島館藏都能預約調到你方便的分館或 FastBook 站取書，借完可到任一館歸還，也能用超商還書。</p></div>`;
-  $('dx').onclick=closeDetail;
+  $('dx').onclick=closeDetail;wireActs(el);wireMe(el);
   if(soft)el.querySelector('.db').scrollTop=prevScroll;
-  else if(bi!=null){const b=$('bi-'+bi);if(b)b.scrollIntoView({block:'nearest'})}
+  else if(bi!=null){const b=$('bi-'+bi);if(b)b.scrollIntoView({block:'start'})}
 }
 function closeDetail(){$('detail').dataset.mode='';S.sel=-1;$('detail').hidden=true;labEls.forEach(l=>l.classList.remove('sel'));renderList();if(innerWidth<=760)$('index').classList.remove('min')}
 function toggleLog(){const L=$('log');L.hidden=!L.hidden;if(!L.hidden)renderLog();renderTools()}
@@ -757,10 +1095,103 @@ function renderLog(){
    <div><div class="sect" style="margin:0 0 4px">今天各時段開放的據點數</div><div class="hourbar">${bars.map((c,h)=>`<i class="${h===nowH?'now':''}" style="height:${Math.max(4,c/mx*100)}%" title="${pad(h)}:00 ${c} 處"></i>`).join('')}</div><div class="hb-x"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
    <div class="sect" style="margin:0">開館異動</div>${NEWS.map(e=>`<div class="ev"><span class="d">${esc(e[0])}</span><span>${esc(e[1])}</span></div>`).join('')}
    <div class="sect" style="margin:0">服務訊息</div>${SVCNEWS.map(e=>`<div class="ev"><span class="d">${esc(e[0])}</span><a href="${SVCNEWS_URL+e[2]}" target="_blank" rel="noopener">${esc(e[1])} ↗</a></div>`).join('')}
-   <div class="sect" style="margin:0">近期活動</div>${EVENTS.slice(0,10).map(e=>`<div class="ev"><span class="d">${esc(e[0])}</span><a href="${EV_URL+e[4]}" target="_blank" rel="noopener">${esc(e[1])}・${esc(e[3])} ↗</a></div>`).join('')}
+   <div class="sect" style="margin:0">全館活動</div>${ACT_ALL.map(e=>`<div class="ev"><span class="d">每館</span><span><b>${esc(e[0])}</b>　${esc(e[1])}</span></div>`).join('')}
+   <div class="sect" style="margin:0">官網最新活動消息</div>${NEWSEV.slice(0,12).map(e=>`<div class="ev"><span class="d">${esc(e[0])}</span><a href="${EV_URL+e[2]}" target="_blank" rel="noopener">${esc(e[1])} ↗</a></div>`).join('')}
    <p class="foot" style="margin:0">一般分館週二至週六 08:30–21:00，週日、週一 09:00–17:00；國定假日與每月第一個星期四休館。<a href="https://tpml.gov.taipei/News.aspx?n=3951678DEC0A8461&sms=9D72E82EC16F3E64" target="_blank" rel="noopener">全部活動 ↗</a></p></div>`;
   $('lx').onclick=toggleLog;
 }
+/* ================= 我的閱讀群島：常去館、行事曆、離我最近、集章（只存在讀者自己的瀏覽器） ================= */
+const ME_KEY='ra-me-v1';
+const ME=(()=>{let d={};try{d=JSON.parse(localStorage.getItem(ME_KEY)||'{}')}catch(e){}return{fav:Array.isArray(d.fav)?d.fav.filter(n=>NAMEIDX[n]):[],stamps:d.stamps&&typeof d.stamps==='object'?d.stamps:{},place:d.place||null}})();
+function saveMe(){try{localStorage.setItem(ME_KEY,JSON.stringify(ME))}catch(e){}}
+const FAV_MAX=3;
+let toastT;function toast(msg){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');$('app').appendChild(el)}el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
+function toggleFav(n){const i=ME.fav.indexOf(n);if(i>=0){ME.fav.splice(i,1);toast('已取消常去館：'+n)}else{if(ME.fav.length>=FAV_MAX){toast('常去館最多 '+FAV_MAX+' 間，先取消一間再加');return}ME.fav.push(n);toast('已設為常去館：'+n)}saveMe();applyMine();tick()}
+const isFav=n=>ME.fav.includes(n);
+/* ---------- 1. 我的常去館 ---------- */
+function weekActs(n,t){const end=new Date(Date.UTC(t.y,t.m-1,t.d+7)).toISOString().slice(0,10);return actsFor(n,t).filter(x=>x.a.src==='m'&&x.v.rank===0&&(x.a.days.length?x.a.days.some(d=>d.d>=t.ymd&&d.d<end):(x.a.range&&x.a.range[0]<end)))}
+function mineHTML(t){
+  const stN=Object.keys(ME.stamps).filter(n=>NAMEIDX[n]).length;
+  let html='';
+  if(ME.fav.length){html+=`<div class="sect" style="margin:0">我的常去館</div>`+ME.fav.map(n=>{const [i,bi]=NAMEIDX[n];const b=ISLANDS[i].b[bi];const st=status(b,t);const w=weekActs(n,t);
+      return`<button type="button" class="favrow" data-i="${i}" data-b="${bi}"><span class="fn">★ ${esc(n)}</span><span class="st ${st.s}">${esc(st.label)}</span><span class="fw">${st.hours?'今日 '+esc(st.hours)+'・':''}${w.length?'這週 '+w.length+' 場：'+esc(w[0].a.title)+' '+esc(w[0].v.label):'這週沒有排定的講座或電影'}</span></button>`}).join('')}
+  else html+=`<p class="hint0">在分館卡片按「☆ 常去館」，打開網頁就會先看到它今天開到幾點、這週有什麼活動。</p>`;
+  html+=`<div class="mbtns"><button type="button" class="btn ghost" id="bNear">📍 離我最近的館</button><button type="button" class="btn ghost" id="bPass">🏅 集章護照 <b>${stN}</b></button></div>`;
+  return html}
+function renderMine(){const el=$('mine');if(!el)return;el.innerHTML=mineHTML(nowT());
+  el.querySelectorAll('.favrow').forEach(r=>r.onclick=()=>{const i=+r.dataset.i,bi=+r.dataset.b;S.actOpen.add(ISLANDS[i].b[bi].n);select(i,bi)});
+  $('bNear').onclick=openNear;$('bPass').onclick=openPass}
+/* 3D：常去館的島亮起光圈，蓋過章的小房子屋頂有金色印章 */
+function applyMine(){if(!W3.ok)return;W3.islands.forEach((I,i)=>{const fav=ISLANDS[i].b.some(b=>isFav(b.n));if(I.halo)I.halo.visible=fav;
+    I.lamps.forEach(L=>{if(L.coin)L.coin.visible=!!ME.stamps[L.b.n]})});
+  labEls.forEach((l,i)=>{l.classList.toggle('fav',ISLANDS[i].b.some(b=>isFav(b.n)));const done=islandDone(i);l.querySelector('.bd').textContent=done?'🏅':''})}
+/* ---------- 2. 加到行事曆 ---------- */
+const REG_URL='https://tpml.gov.taipei/News.aspx?n=68A4C6DA03531601&sms=ABDA4D9D1C570290';
+function calTimes(a,v){let d=null;if(a.days.length){const x=a.days.find(x=>x.d>=nowT().ymd);if(x)d=x.d}if(!d)return null;
+  const m=(a.time||'').match(/(\d{2}):(\d{2})(?:-(\d{2}):(\d{2}))?/);const ymd8=d.replace(/-/g,'');
+  if(!m)return{allDay:true,d,s:ymd8,e:new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8)+1)).toISOString().slice(0,10).replace(/-/g,'')};
+  const sh=+m[1],sm=+m[2];let eh=m[3]?+m[3]:sh+2,em=m[3]?+m[4]:sm;
+  const toUTC=(h,mi)=>{const dt=new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8),h-8,mi));return dt.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
+  const iso=(h,mi)=>d+'T'+pad(h)+':'+pad(mi)+':00+08:00';
+  return{allDay:false,d,s:toUTC(sh,sm),e:toUTC(eh,em),si:iso(sh,sm),ei:iso(eh,em)}}
+function calLinks(a,v){const c=calTimes(a,v);if(!c)return'';const [i,bi]=NAMEIDX[a.n];const b=ISLANDS[i].b[bi];
+  const x=a.days.find(x=>x.d>=nowT().ymd);const title=(a.kind==='電影'&&x&&x.label?a.title+'：'+x.label:a.title)+'｜'+a.n;
+  const loc=a.n+'（'+b.a+'）';const det=[a.info,a.reg?'需事先報名，請洽'+a.n+' '+fmtTel(b.t)+'。':'','資料來源：臺北市立圖書館每月藝文活動表 '+MONTHLY_URL].filter(Boolean).join('\n');
+  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+(c.allDay?c.s+'/'+c.e:c.s+'/'+c.e)+'&ctz=Asia/Taipei&location='+encodeURIComponent(loc)+'&details='+encodeURIComponent(det);
+  const o='https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject='+encodeURIComponent(title)+(c.allDay?'&allday=true&startdt='+c.d+'&enddt='+c.d:'&startdt='+encodeURIComponent(c.si)+'&enddt='+encodeURIComponent(c.ei))+'&location='+encodeURIComponent(loc)+'&body='+encodeURIComponent(det);
+  return`<span class="cal"><a href="${g}" target="_blank" rel="noopener">＋Google 日曆</a><a href="${o}" target="_blank" rel="noopener">＋Outlook</a>${a.reg?`<a href="${REG_URL}" target="_blank" rel="noopener">報名 ↗</a>`:''}</span>`}
+/* ---------- 3. 離我最近、現在有開的館 ---------- */
+const hav=(a,b)=>{const R=6371,toR=x=>x*Math.PI/180;const dLa=toR(b[0]-a[0]),dLo=toR(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(toR(a[0]))*Math.cos(toR(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+function placeCoord(p){if(!p)return null;if(p.t==='mrt'){const s=MRT.find(x=>x[0]===p.id);return s?[s[1],s[2]]:null}const d=DIST[p.id];return d||null}
+let nearOnlyOpen=true,nearKind='';
+function openNear(){$('scrim').hidden=false;renderNear()}
+function renderNear(){const m=$('modal');const t=nowT();const p=ME.place;const c=placeCoord(p);
+  let res='';if(c){const rows=[];ISLANDS.forEach((I,i)=>I.b.forEach((b,bi)=>{const g=GEO[b.n];if(!g)return;if(nearKind&&!matchF(b,nearKind))return;const st=status(b,t);if(nearOnlyOpen&&!isOpen(st.s))return;if(!nearOnlyOpen&&(b.closed||st.s==='closed'&&/閉館至|已閉館|暫停開放/.test(st.label)))return;const km=hav(c,g);rows.push({i,bi,b,st,km})}));
+    rows.sort((x,y)=>x.km-y.km);
+    res=rows.length?rows.slice(0,5).map((r,k)=>{const walk=Math.max(1,Math.round(r.km*1.3*1000/75));return`<button type="button" class="nrow" data-i="${r.i}" data-b="${r.bi}"><span class="nk">${k+1}</span><span class="nt"><b>${esc(r.b.n)}</b><small>${r.km<1?Math.round(r.km*10)*100+' 公尺':r.km.toFixed(1)+' 公里'}・步行約 ${walk>90?Math.round(walk/60)+' 小時':walk+' 分鐘'}${r.st.hours?'・今日 '+esc(r.st.hours):''}</small></span><span class="st ${r.st.s}">${esc(r.st.label)}</span></button>`}).join('')
+      :`<p>${nearKind?'附近沒有符合條件的館，換個條件或關掉「只看現在開放」。':fm(t.min)+' 附近沒有開著的館。'}東區地下街、松山機場智慧圖書館每天開到午夜，或關掉「只看現在開放」看明天能去哪。</p>`}
+  const opts=Object.keys(DIST).map(d=>`<option value="d:${d}"${p&&p.t==='dist'&&p.id===d?' selected':''}>${d}</option>`).join('');
+  m.innerHTML=`<div class="mrow"><div class="eyebrow">Nearest · ${S.sim==null?'現在 ':'模擬 '}${fm(t.min)}</div><button type="button" id="mx" aria-label="關閉" style="border:0;background:none;font-size:20px;cursor:pointer">×</button></div>
+   <h3>離我最近的館</h3><p>選你在的行政區或捷運站。距離是直線換算的大約步行時間，實際路線請看地圖。</p>
+   <div class="nform"><label for="nDist">行政區</label><select id="nDist"><option value="">選擇行政區</option>${opts}</select>
+   <label for="nMrt">或捷運站</label><input id="nMrt" list="mrtList" placeholder="輸入站名，例如：古亭" value="${p&&p.t==='mrt'?esc(p.id):''}"><datalist id="mrtList">${MRT.map(s=>`<option value="${esc(s[0])}">`).join('')}</datalist></div>
+   <div class="nopt"><label class="chk"><input type="checkbox" id="nOpen"${nearOnlyOpen?' checked':''}> 只看現在開放</label><select id="nKind" aria-label="找哪一種館"><option value="">所有館</option><option value="kids"${nearKind==='kids'?' selected':''}>🧸 有兒童遊戲區</option><option value="senior"${nearKind==='senior'?' selected':''}>🌿 有樂齡中心</option><option value="bp"${nearKind==='bp'?' selected':''}>❤️ 可量血壓</option></select></div>
+   <div class="nres">${c?res:'<p>選好位置後，這裡會列出最近的 5 間。</p>'}</div>`;
+  $('mx').onclick=()=>$('scrim').hidden=true;
+  $('nDist').onchange=e=>{if(e.target.value){ME.place={t:'dist',id:e.target.value.slice(2)};saveMe();renderNear()}};
+  const mi=$('nMrt');mi.onchange=()=>{const v=mi.value.replace(/站$/,'').trim();const s=MRT.find(x=>x[0]===v)||MRT.find(x=>x[0].startsWith(v));if(s){ME.place={t:'mrt',id:s[0]};saveMe();renderNear()}else if(v)toast('找不到「'+v+'」站，換個站名試試')};
+  $('nOpen').onchange=e=>{nearOnlyOpen=e.target.checked;renderNear()};$('nKind').onchange=e=>{nearKind=e.target.value;renderNear()};
+  m.querySelectorAll('.nrow').forEach(r=>r.onclick=()=>{$('scrim').hidden=true;select(+r.dataset.i,+r.dataset.b)});}
+/* ---------- 4. 群島集章 ---------- */
+const eligible=b=>!b.closed&&!/FastBook/.test(b.n);
+function islandDone(i){const el=ISLANDS[i].b.filter(eligible);return el.length>0&&el.every(b=>ME.stamps[b.n])}
+function stampToday(n){if(ME.stamps[n]){toast(n+' 已經蓋過章了（'+ME.stamps[n].slice(5).replace('-','/')+'）');return}
+  const before=badges().filter(x=>x.got).map(x=>x.k);ME.stamps[n]=nowT().ymd;saveMe();applyMine();
+  const nb=badges().filter(x=>x.got&&!before.includes(x.k));toast(nb.length?'🏅 獲得徽章：'+nb.map(x=>x.name).join('、'):'📮 已在'+n+'蓋章');tick()}
+function unstamp(n){delete ME.stamps[n];saveMe();applyMine();tick()}
+function badges(){const st=Object.keys(ME.stamps).filter(n=>NAMEIDX[n]);const isl=new Set(st.map(n=>NAMEIDX[n][0]));const done=ISLANDS.map((_,i)=>islandDone(i));
+  const kinds=new Set(st.map(n=>kindOf(n)));
+  const list=[['first','初次登島','蓋下第一個章',st.length>=1],['five','五島航海家','在 5 座不同的島蓋章',isl.size>=5],['ten','十館旅人','蓋滿 10 個館',st.length>=10],
+   ['smart','夜行讀者','到一座智慧圖書館蓋章',kinds.has('smart')],['room','巷弄探險家','到 3 間民眾閱覽室蓋章',st.filter(n=>kindOf(n)==='room').length>=3],
+   ['all','環島達人','14 座島都蓋過章',isl.size>=14],['thirty','三十館航海士','蓋滿 30 個館',st.length>=30]];
+  ISLANDS.forEach((I,i)=>{if(ISLANDS[i].b.filter(eligible).length>1)list.push(['isl'+i,islName(I)+'島主','蓋滿'+islName(I)+'的每一館',done[i]])});
+  return list.map(([k,name,desc,got])=>({k,name,desc,got}))}
+function openPass(){$('scrim').hidden=false;renderPass()}
+function renderPass(){const m=$('modal');const st=Object.keys(ME.stamps).filter(n=>NAMEIDX[n]);const tot=ISLANDS.reduce((a,I)=>a+I.b.filter(eligible).length,0);const bs=badges();
+  m.innerHTML=`<div class="mrow"><div class="eyebrow">Passport · ${st.length}/${tot}</div><button type="button" id="mx" aria-label="關閉" style="border:0;background:none;font-size:20px;cursor:pointer">×</button></div>
+   <h3>群島集章護照</h3><p>到館後在分館卡片按「📮 蓋章」。章只存在這台裝置的瀏覽器，清除瀏覽資料會一起清掉。</p>
+   <div class="pgrid">${ISLANDS.map((I,i)=>{const el=I.b.filter(eligible);const got=el.filter(b=>ME.stamps[b.n]).length;const done=islandDone(i);
+     return`<button type="button" class="pcell${done?' done':got?' some':''}" data-i="${i}"><span class="ps">${done?'🏅':got?'📮':'○'}</span><b>${esc(islName(I))}</b><small>${got}/${el.length}</small></button>`}).join('')}</div>
+   <div class="sect" style="margin:4px 0 0">徽章 ${bs.filter(b=>b.got).length}/${bs.length}</div>
+   <div class="badges">${bs.map(b=>`<span class="badge${b.got?' got':''}" title="${esc(b.desc)}">${b.got?'🏅':'🔒'} ${esc(b.name)}<small>${esc(b.desc)}</small></span>`).join('')}</div>
+   ${st.length?`<details class="plog"><summary>蓋章紀錄（${st.length}）</summary>${st.sort((a,b)=>ME.stamps[b]<ME.stamps[a]?-1:1).map(n=>`<div class="ev"><span class="d">${ME.stamps[n].slice(5).replace('-','/')}</span><span>${esc(n)}</span></div>`).join('')}</details>`:''}`;
+  $('mx').onclick=()=>$('scrim').hidden=true;
+  m.querySelectorAll('.pcell').forEach(c=>c.onclick=()=>{$('scrim').hidden=true;select(+c.dataset.i)})}
+function meButtons(b){if(/FastBook/.test(b.n))return'';const f=isFav(b.n),s=ME.stamps[b.n];
+  return`<div class="mebtn"><button type="button" class="chipbtn${f?' on':''}" data-fav="${esc(b.n)}">${f?'★ 常去館':'☆ 常去館'}</button>${b.closed?'':s?`<button type="button" class="chipbtn on" data-unstamp="${esc(b.n)}" title="再按一次取消">📮 已蓋章 ${s.slice(5).replace('-','/')}</button>`:`<button type="button" class="chipbtn" data-stamp="${esc(b.n)}">📮 我來過，蓋章</button>`}</div>`}
+function wireMe(root){root.querySelectorAll('[data-fav]').forEach(x=>x.onclick=()=>toggleFav(x.dataset.fav));root.querySelectorAll('[data-stamp]').forEach(x=>x.onclick=()=>stampToday(x.dataset.stamp));
+  root.querySelectorAll('[data-unstamp]').forEach(x=>x.onclick=()=>{if(x.dataset.armed){unstamp(x.dataset.unstamp)}else{x.dataset.armed='1';x.textContent='再按一次取消蓋章';setTimeout(()=>{if(x.isConnected){delete x.dataset.armed;x.textContent='📮 已蓋章 '+ME.stamps[x.dataset.unstamp].slice(5).replace('-','/')}},3000)}})}
+
 /* quiz（依官網館藏特色） */
 const QUIZ=[
  ['週末最想做的事？',[['出門走走、曬太陽',['王貫英先生紀念圖書館','北投分館','清江分館']],['窩著追一個好故事',['道藩分館','中崙分館','力行分館']],['動手做點東西',['城中分館','六合分館','葫蘆堵分館']],['看展、聽音樂',['三民分館','西湖分館','石牌分館']]]],
@@ -786,159 +1217,79 @@ function renderQuiz(){
   const mx=$('mx');if(mx)mx.onclick=()=>$('scrim').hidden=true;
 }
 const TOUR=[['Hello, Taipei / 01','每座島是一個行政區','14 座六角形小島拼成臺北，島上每棟小房子是一個北市圖服務據點，共 '+TOTAL+' 處。點一座島，或從清單挑一個。'],
- ['Live / 02','燈亮著，就是開著','屋頂小燈依官網開館時間即時變色：綠色開放、黃色快閉館、青色夜間自助、灰色休息。插小紅旗的館有近期活動。'],
- ['Book / 03','輸入一本書，到北市圖查館藏','在清單上方輸入書名或 ISBN，會附上北市圖館藏查詢的連結，到那邊看哪幾館有、在不在架上。書名有主題關鍵字（如漫畫、天文）時，也會推薦館藏特色相關的島。「服務」分頁可以依設施找館。']];
-const TOUR_HOST=['Book / 03','輸入一本書，航向有它的島','在清單上方輸入喜歡的書，會到北市圖館藏系統查出哪幾館有、現在在不在架上，再派一艘金色小船開過去。「服務」分頁可以依設施找館。'];
+ ['Live / 02','燈亮著，就是開著','屋頂小燈依官網開館時間即時變色：綠色開放、黃色快閉館、青色夜間自助、灰色休息。插小紅旗的館本月有活動，點小房子就能看到那一館的講座、書展、電影和說故事。'],
+ ['Mine / 03','我的常去館、離我最近、集章','在清單上方設定常去館、找最近開著的館，到館後按「蓋章」收集群島護照。有 🧸 的島有兒童遊戲空間，🌿 的島有樂齡中心，部分可以量血壓。'],
+ ['Book / 04','查一本書，或讓群島推薦','清單上方可以直接到北市圖館藏系統查書，也可以打開「隨機推薦書單」，每本都是北市圖有館藏的書。「服務」分頁可以依設施找館。']];
 let tk=0;
 function openTour(k){tk=k||0;$('scrim').hidden=false;const [e,h,p]=TOUR[tk];
   $('modal').innerHTML=`<div class="eyebrow">${esc(e)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p><div class="mrow"><button class="btn ghost" type="button" id="ts">略過</button><div class="dots">${TOUR.map((_,j)=>`<i class="${j===tk?'on':''}"></i>`).join('')}</div><button class="btn" type="button" id="tn">${tk<TOUR.length-1?'下一步 →':'開始探索'}</button></div>`;
   $('ts').onclick=endTour;$('tn').onclick=()=>tk<TOUR.length-1?openTour(tk+1):endTour()}
-function endTour(){$('scrim').hidden=true;try{localStorage.setItem('ra-tour2','1')}catch(e){}}
+function endTour(){$('scrim').hidden=true;try{localStorage.setItem('ra-tour3','1')}catch(e){}}
 
-/* ================= 找書航行 ================= */
+/* 推薦書單：每本都在北市圖館藏查詢系統查證（2026-12-03），冊數為該版本館藏數 */
+const BOOKS_DATE='2026-12-03';
+const BOOKS=[
+ {g:'親子',t:'好餓的毛毛蟲',a:'艾瑞．卡爾 著；鄭明進 譯',c:'++ 2110',n:169,id:'453102',r:'一隻毛毛蟲一天吃一點，書頁上真的有洞可以穿過手指。認識數字、星期和食物，也看牠慢慢長大。'},
+ {g:'親子',t:'猜猜我有多愛你',a:'山姆．麥克布雷尼 文',c:'873.599 4441',n:4,id:'794619',r:'大兔子和小兔子比賽誰的愛比較多，張開手臂、跳得高高。睡前讀很適合，讀完可以換你們比一比。'},
+ {g:'親子',t:'母雞蘿絲去散步',a:'佩特．哈群斯 文．圖',c:'++ 4648',n:187,id:'352144',r:'文字只寫母雞散步，圖裡卻一直有隻狐狸跟在後面。讓孩子自己看圖說出故事，是讀圖的好入門。'},
+ {g:'親子',t:'小金魚逃走了',a:'五味太郎 著',c:'++ 1643',n:171,id:'373879',r:'小金魚從魚缸溜走，每一頁都躲在不同的地方。適合小小孩一起找找看，翻頁就是遊戲。'},
+ {g:'親子',t:'好想吃榴槤',a:'劉旭恭 文．圖',c:'++ 7244',n:101,id:'401294',r:'沒吃過榴槤的小男孩一心想嚐一口，想像力越飛越遠。臺灣創作者的作品，畫面幽默又有在地味。'},
+ {g:'親子',t:'你很特別',a:'陸可鐸 文',c:'874.59 7418',n:26,id:'753844',r:'木頭人小鎮裡大家互相貼星星和灰點點。一個關於別人的評價和自我價值的故事，適合親子聊聊。'},
+ {g:'親子',t:'讓路給小鴨子',a:'羅勃．麥羅斯基 文．圖',c:'874.599 4644',n:125,id:'379288',r:'鴨爸鴨媽在城市裡找地方安家，一路帶著小鴨過馬路。經典黑白線條畫，節奏從容溫暖。'},
+ {g:'親子',t:'野獸國',a:'莫里士．桑塔克 文．圖',c:'++ 7744',n:54,id:'596334',r:'被罰回房間的阿奇航向野獸國當國王。把生氣和想念的心情畫成一場冒險，大人小孩都讀得出味道。'},
+ {g:'親子',t:'小房子',a:'維吉尼亞．李．巴頓 文．圖',c:'874.59 4651',n:131,id:'377176',r:'山丘上的小房子看著四周從鄉村變成城市。用一棟房子說時間和城市的變化，很適合和孩子聊家附近的改變。'},
+ {g:'少年',t:'夏綠蒂的網',a:'E. B. 懷特 著',c:'874.59 9024',n:25,id:'499662',r:'小豬韋伯和蜘蛛夏綠蒂成了朋友，夏綠蒂想出辦法救牠。關於友誼與生命的經典童書，適合中年級以上。'},
+ {g:'少年',t:'奇蹟男孩',a:'R. J. 帕拉秋 著',c:'874.59 4652',n:47,id:'799093',r:'臉部先天異常的奧吉第一次上學。換不同角色輪流說故事，讓讀者練習站在別人的位置想。',tie:['景新分館','12/05 景新分館放映同名電影']},
+ {g:'少年',t:'窗邊的小荳荳',a:'黑柳徹子 著',c:'861.59 6421',n:192,id:'784912',r:'作者寫自己小時候在巴氏學園的日子。一位尊重孩子的校長，和一所電車教室的學校，讀起來很溫柔。',tie:['文山分館','12/27 文山分館放映同名電影']},
+ {g:'少年',t:'晴天就去圖書館吧！',a:'綠川聖司 文',c:'861.59 2211',n:91,id:'374583',r:'小女孩在圖書館遇到的一個個小謎團。很適合愛來圖書館的孩子，讀完會想多認識館員在做什麼。'},
+ {g:'少年',t:'神奇柑仔店：招財貓的每一天',a:'廣嶋玲子 文',c:'861.596 0211',n:108,id:'885946',r:'人氣系列「神奇柑仔店」的一冊，每個故事都是一件神奇零食帶來的意外。短篇好讀，適合剛開始自己讀書的孩子。'},
+ {g:'少年',t:'少年小樹之歌',a:'佛瑞斯特．卡特 著',c:'874.57 2124',n:28,id:'784875',r:'小樹跟著祖父母在山裡生活，學會看天氣、認識自然與人情。節奏緩慢，適合高年級到國中慢慢讀。'},
+ {g:'少年',t:'動物農莊',a:'喬治．歐威爾 著',c:'873.57 7751',n:16,id:'732854',r:'農場動物起來趕走人類，自己當家作主。篇幅不長的寓言小說，適合國高中生讀完一起討論權力與平等。'},
+ {g:'少年',t:'小王子',a:'聖修伯里 著',c:'876.59 1226',n:16,id:'528406',r:'飛行員在沙漠遇見來自小星球的王子。小時候讀是童話，長大再讀會讀到不一樣的東西。'},
+ {g:'成人',t:'被討厭的勇氣',a:'岸見一郎、古賀史健 著',c:'177.3 2613',n:139,id:'735761',r:'用哲人與青年對話的方式，介紹阿德勒心理學對人際關係與自由的看法。對話體好讀，適合想整理自己人際煩惱的人。'},
+ {g:'成人',t:'人類大歷史',a:'哈拉瑞 著',c:'710 6856',n:91,id:'375990',r:'從智人出現講到現代，問人類怎麼靠共同相信的故事合作。視野很大的一本書，適合喜歡宏觀歷史的讀者。'},
+ {g:'成人',t:'解憂雜貨店',a:'東野圭吾 著',c:'861.57 5641',n:130,id:'619953',r:'一家老雜貨店的信箱，連起不同年代的煩惱信。溫暖的連作短篇，不是推理但同樣讓人想一口氣讀完。',tie:['石牌分館','石牌分館「東野圭吾世界」書展']},
+ {g:'成人',t:'82年生的金智英',a:'趙南柱 著',c:'862.57 4944',n:96,id:'784956',r:'一位平凡韓國女性從小到大的日常。很短的小說，適合和家人朋友一起讀、一起聊。'},
+ {g:'成人',t:'福爾摩沙三族記',a:'陳耀昌 著',c:'857.7 7596',n:93,id:'489237',r:'以荷蘭時代末期的臺灣為背景，寫荷蘭人、漢人與原住民交會的故事。用小說認識臺灣史的好選擇。',tie:['建成分館','建成分館「臺灣史館藏特色」書展']},
+ {g:'成人',t:'蛤蟆先生去看心理師',a:'羅伯．狄保德 著',c:'178.4 4922',n:111,id:'804836',r:'用童話角色蛤蟆先生的諮商過程，帶出心理諮商在做什麼。想了解自己情緒的人，可以從這本入門。'},
+ {g:'成人',t:'古生物學家在幹嘛',a:'蔡政修 著',c:'359.1022 4412',n:54,id:'915709',r:'臺灣古生物學家用一個個有趣的提問，介紹化石研究的日常。適合對恐龍與遠古生物好奇的大人和青少年。',tie:['總館','12/12 總館每月一書講座，作者親自主講']},
+ {g:'成人',t:'練習不快樂?!',a:'蘇益賢 著',c:'176.51 4487',n:15,id:'570764',r:'臨床心理師談怎麼面對不快樂的情緒，而不是硬要自己開心。給想調整心情的人的實用小書。'},
+ {g:'樂齡',t:'一個人的老後',a:'上野千鶴子 著',c:'544.386 2624',n:39,id:'716561',r:'談一個人老後怎麼安排生活、朋友與居住。務實又不悲觀，適合正在規劃退休生活的讀者。'},
+ {g:'樂齡',t:'凝視死亡',a:'葛文德 著',c:'419.825 4402',n:86,id:'725069',r:'外科醫師思考老化、醫療與生命最後一段路。適合長輩和照顧者一起讀，想想自己想怎麼被照顧。'},
+ {g:'樂齡',t:'老後破產',a:'NHK特別採訪小組 著',c:'544.8931 2650',n:34,id:'467798',r:'日本記者採訪年長者的經濟困境。看完會想及早盤點自己的退休財務。'},
+ {g:'樂齡',t:'當呼吸化為空氣',a:'保羅．卡拉尼提 著',c:'415.4682 2575',n:59,id:'727934',r:'神經外科醫師在生病後寫下對工作與生命的思考。篇幅不長，文字安靜有力量。'},
+ {g:'樂齡',t:'失智症照護指南',a:'邱銘章、湯麗玉 著',c:'415.934 7780',n:14,id:'764743',r:'臺灣醫師與照護專家整理失智症的認識與照顧方法。家中有長輩的照顧者，可以放在手邊隨時查。'}
+];
+/* ================= 查一本書＋隨機推薦書單 ================= */
 const CAT='https://book.tpml.edu.tw';
-const isbnOf=q=>{const d=q.trim().replace(/[-\s]/g,'');return /^(\d{9}[\dXx]|\d{13})$/.test(d)?d.toUpperCase():''};
-const searchURL=q=>{const i=isbnOf(q);return CAT+'/search?searchField='+(i?'ISBN':'TI')+'&searchInput='+encodeURIComponent(i||q.trim())};
-const booksURL=q=>'https://search.books.com.tw/search/query/key/'+encodeURIComponent(isbnOf(q)||q.trim())+'/cat/all';
-const gbooksURL=q=>{const i=isbnOf(q);return 'https://www.google.com/search?tbm=bks&q='+encodeURIComponent(i?'isbn:'+i:q.trim())};
-const BK={busy:false,ctl:null,tab:null,mode:null,q:'',title:'',editions:[],pick:0,rows:[],by:[],steps:[],err:'',at:'',topic:null};
-const sleep=(ms,sig)=>new Promise((res,rej)=>{const h=setTimeout(res,ms);sig&&sig.addEventListener('abort',()=>{clearTimeout(h);rej({code:'cancelled'})},{once:true})});
-const txtOf=r=>{if(!r)return'';if(typeof r.payload==='string')return r.payload;return(r.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n')};
-let MCP=null,HOST=false,SAMPLE=null;
-(async()=>{try{MCP=await window.claude?.use?.('mcp');if(MCP){const l=await MCP.listTools().catch(()=>null);HOST=!!l?.servers?.some(s=>s.server==='host:claude_browser')}}catch(e){}
-  try{SAMPLE=await window.claude?.use?.('sample')}catch(e){}
-  const h=$('bookHint');if(h)h.textContent=HOST?'會用你的 Claude 瀏覽器到北市圖館藏系統即時查詢各館冊數。':SAMPLE?'這個畫面無法連館藏系統，會依書的主題推薦島嶼，並附上館藏查詢連結。':'會附上北市圖館藏查詢連結。'
-  if(HOST){const l=$('bookLabel');if(l)l.textContent='輸入你喜歡的書，航向有館藏的島';TOUR[2]=TOUR_HOST}})();
-async function host(tool,input,sig){return MCP.callTool('host:claude_browser',tool,input,{signal:sig})}
-/* 館藏地 → 據點 */
-const CORE=[];ISLANDS.forEach((I,i)=>I.b.forEach((b,bi)=>{const c=b.n.replace(/(先生紀念圖書館|紀念圖書館|分館替代服務處|分館|民眾閱覽室|兒童圖書館|數位圖書館|智慧圖書館|借還書工作站|圖書館)$/,'');CORE.push({c,i,bi,n:b.n})}));CORE.sort((a,b)=>b.c.length-a.c.length);
-function locToBranch(loc){const s=loc.replace(/^[A-Z]+\d+/,'').split(/[\/(（]/)[0].trim();const m=CORE.find(x=>s.startsWith(x.c));return m?{...m,short:s}:{c:s,i:-1,bi:-1,n:s,short:s}}
-function parseSearch(text){const out=[];const parts=text.split(/\n(\d+)\.\n/);for(let k=1;k<parts.length;k+=2){const lines=parts[k+1].split('\n').map(x=>x.trim()).filter(Boolean);
-  const cm=parts[k+1].match(/館藏數量\s*:\s*(\d+)\s*書在館\s*:\s*(\d+)\s*外借數量\s*:\s*(\d+)\s*可預約數量\s*:\s*(\d+)\s*預約等待人數\s*:\s*(\d+)/);
-  const au=(lines.find(l=>l.startsWith('作者：'))||'').slice(3),pub=(lines.find(l=>l.startsWith('出版項：'))||'').slice(4);
-  out.push({type:lines[0],title:lines[1]||'',au,pub,total:cm?+cm[1]:0,shelf:cm?+cm[2]:0,out:cm?+cm[3]:0,wait:cm?+cm[5]:0})}return out}
-function parseHoldings(text){const rows=[];const re=/館藏地\t館藏類型\t索書號\t狀態\/到期日\t備註\n([\s\S]*?)(?:\n(?:線上取用|點擊此處|匯出|書籍簡介)|$)/g;let m;
-  while((m=re.exec(text))){m[1].split('\n').forEach(l=>{const f=l.split('\t');if(f.length>=4&&/[A-Z]\d+/.test(f[0]))rows.push({loc:f[0].trim(),type:f[1].trim(),call:f[2].trim(),st:f[3].trim()})})}return rows}
-function step(s){BK.steps.push(s);renderBook()}
-async function waitText(tab,ok,sig,tries=10){for(let k=0;k<tries;k++){const t=txtOf(await host('get_page_text',{tabId:tab,max_chars:30000},sig));if(ok(t))return t;await sleep(1000,sig)}throw{code:'timeout'}}
-async function lookupHost(q,sig){
-  const url=searchURL(q);
-  step('打開北市圖館藏查詢系統');
-  if(!BK.tab){const r=txtOf(await host('preview_start',{url},sig));const m=r.match(/tabId\s+([\w-]+)/);BK.tab=m?m[1]:null}else await host('navigate',{url,tabId:BK.tab},sig);
-  const t=await waitText(BK.tab,x=>/總共\d+筆/.test(x)||/查無|沒有符合/.test(x),sig);
-  const ed=parseSearch(t);const f=txtOf(await host('find',{query:'詳細資料',tabId:BK.tab},sig));const ids=[...f.matchAll(/bookDetail\/(\d+)/g)].map(x=>x[1]);
-  ed.forEach((e,k)=>e.id=ids[k]);const books=ed.filter(e=>e.type==='圖書'&&e.id);
-  step(`找到 ${(t.match(/總共(\d+)筆/)||[0,0])[1]} 筆，挑選館藏最多的圖書版本`);
-  if(!books.length){BK.editions=[];throw{code:'none'}}
-  const ql=q.replace(/\s/g,'');books.forEach(b=>b.score=(b.title.replace(/\s/g,'').startsWith(ql)?50:0)+b.total);
-  BK.editions=books.slice(0,8).sort((a,b)=>b.score-a.score).slice(0,5);BK.pick=0;
-  await loadEdition(BK.editions[0],sig);
-}
-async function loadEdition(e,sig){
-  BK.title=e.title;BK.rows=[];BK.detail=CAT+'/bookDetail/'+e.id;renderBook();
-  step('讀取「'+e.title.split(/[\/:=]/)[0].trim()+'」的各館館藏');
-  await host('navigate',{url:BK.detail,tabId:BK.tab},sig);
-  await waitText(BK.tab,x=>/冊數\/卷期[\s\S]*預約等待人數[\s\S]*\n\t?\S/.test(x)&&!/正在載入中/.test(x),sig);
-  const f=txtOf(await host('find',{query:'一般館藏',tabId:BK.tab},sig));const ref=(f.match(/\[(ref_\d+)\]/)||[])[1];
-  if(ref)await host('computer',{action:'scroll_to',ref,tabId:BK.tab},sig);
-  const rp=txtOf(await host('read_page',{tabId:BK.tab,filter:'interactive',max_chars:8000},sig));
-  const seg=rp.split(/checkbox "\d+"/).slice(1).map(s=>s.split(/點擊此處|社群分享|link "線上取用"/)[0]).join('\n');
-  const refs=[...seg.matchAll(/link "(\d+)" \[(ref_\d+)\]/g)].map(x=>x[2]).slice(0,8);
-  const seen=new Set();
-  for(const r of refs){await host('computer',{action:'left_click',ref:r,tabId:BK.tab,action_summary:'展開這本書的館藏地清單'},sig);await sleep(1200,sig);
-    const t=txtOf(await host('get_page_text',{tabId:BK.tab,max_chars:30000},sig));parseHoldings(t).forEach(x=>{const k=x.loc+'|'+x.call+'|'+x.st;if(!seen.has(k)){seen.add(k);BK.rows.push(x)}})}
-  BK.at=fm(tp(new Date()).min);aggregate();step(BK.rows.length?`讀到 ${BK.rows.length} 冊的館藏地`:'這個版本目前沒有可列出的館藏地');
-}
-function aggregate(){const m=new Map();BK.rows.forEach(r=>{const b=locToBranch(r.loc);const k=b.n;const o=m.get(k)||{...b,shelf:0,out:0,other:0,due:[]};
-  if(/書在館/.test(r.st))o.shelf++;else if(/外借/.test(r.st)){o.out++;const d=(r.st.match(/\d{4}-\d{2}-\d{2}/)||[])[0];if(d)o.due.push(d)}else o.other++;m.set(k,o)});
-  const t=nowT();BK.by=[...m.values()].map(o=>({...o,due:o.due.sort()[0]||'',open:o.i>=0?isOpen(status(ISLANDS[o.i].b[o.bi],t).s):false}))
-    .sort((a,b)=>(b.shelf>0)-(a.shelf>0)||(b.open-a.open)||b.shelf-a.shelf||(b.out+b.other)-(a.out+a.other));
-  S.bookHits={};BK.by.forEach(o=>{if(o.i>=0)S.bookHits[o.n]=o});tick();}
-async function lookupTopic(q,sig){
-  BK.mode='topic';step('請 Claude 判斷這本書的主題');
-  const list=[];ISLANDS.forEach(I=>I.b.forEach(b=>{if(b.f&&!b.closed)list.push(b.n+'｜'+b.f)}));
-  const ans=await SAMPLE.json(`讀者輸入了一本喜歡的書：「${q}」。\n下面是臺北市立圖書館各分館的館藏特色（分館｜特色）：\n${list.join('\n')}\n\n請判斷這本書的主題，從清單中挑出 1 到 3 間館藏特色最相關的分館。分館名稱必須和清單完全一樣，不要編造書的內容或作者；不確定這本書是什麼時，就依書名字面判斷並在 subject 說明。只回覆 JSON：{"subject":"一句話說明主題","picks":[{"n":"分館名稱","why":"一句話理由"}]}`,{modelTier:'quick',signal:sig});
-  const ok=[];(ans?.picks||[]).forEach(p=>{const c=CORE.find(x=>x.n===String(p.n));if(c&&!ISLANDS[c.i].b[c.bi].closed&&!ok.some(o=>o.n===c.n))ok.push({...c,why:String(p.why||'').slice(0,80)})});
-  BK.topic={subject:String(ans?.subject||'').slice(0,120),picks:ok.slice(0,3)};S.bookHits={};ok.forEach(o=>S.bookHits[o.n]={...o,topic:1});tick();
-  step(ok.length?'找到主題相近的島':'沒有找到合適的島');
-}
-/* 館藏特色關鍵字：只比對完整關鍵字（臺/台視為相同） */
-const FKW={'旅遊':['旅遊','旅行','遊記'],'家政':['家政','家事','收納','縫紉'],'中國文學':['中國文學','古典文學','唐詩','宋詞','詩經','紅樓夢','三國演義','西遊記','水滸傳'],
- '禮俗':['禮俗','民俗','習俗','婚禮','節慶'],'企業管理':['企業管理','管理學','領導','創業','經營'],'勞工問題':['勞工','勞動'],'大眾傳播':['大眾傳播','傳播','新聞','媒體'],
- '親職教育':['親職','教養','育兒','親子','繪本'],'美術':['美術','繪畫','素描','水彩','藝術史'],'漫畫':['漫畫','動漫'],'視障資料':['視障','點字'],'傳記':['傳記','自傳','回憶錄'],
- '商品行銷':['行銷','廣告','品牌'],'飲食文化':['飲食','美食','料理','食譜','烹飪','甜點','咖啡'],'城市發展':['城市','都市'],'生活保健':['保健','健康','養生'],
- '歐洲文化':['歐洲','法國','德國','義大利','英國','西班牙'],'天文':['天文','星空','宇宙','星座','太空'],'天文氣象':['天文','氣象','天氣','颱風','星空','宇宙'],
- '園藝':['園藝','植物','花園','盆栽','種菜'],'生態保育':['生態','保育','野生動物','自然觀察'],'表演藝術':['表演藝術','戲劇','劇場','舞蹈'],
- '體育':['體育','運動','棒球','籃球','足球','跑步','健身'],'動物':['動物','寵物','貓','狗','鳥類'],'社會福利':['社會福利','社工','長照'],'建築美學':['建築'],
- '音樂':['音樂','樂理','鋼琴','吉他','爵士'],'客家文化':['客家'],'原住民族文化':['原住民','部落'],'科普':['科普','科學','物理','化學'],'學校教育':['學校教育','教學','教師'],
- '法律':['法律','法學','民法','刑法','憲法'],'考試銓敘':['國考','高普考','公職','銓敘'],'大陸資料':['中國大陸','兩岸'],'茶藝':['茶藝','茶道','茶'],
- '臺灣文學':['臺灣文學'],'鄉土文化':['鄉土'],'聽障資料':['聽障','手語'],'臺灣史':['臺灣史','臺灣歷史','日治'],'中國醫藥':['中醫','中藥','針灸','本草'],'臺北史蹟':['臺北史','古蹟','史蹟','艋舺']};
-function lookupLocal(q){BK.mode='topic';BK.local=true;const s=q.replace(/台/g,'臺');
-  const hits=CORE.map(c=>{const b=ISLANDS[c.i].b[c.bi];const k=b.f&&!b.closed?(FKW[b.f]||[b.f]).find(w=>s.includes(w)):null;return k?{...c,k}:null}).filter(Boolean)
-    .sort((a,b)=>b.k.length-a.k.length).slice(0,3);
-  BK.topic={subject:'',picks:hits.map(h=>({...h,why:'館藏特色：'+ISLANDS[h.i].b[h.bi].f}))};S.bookHits=hits.length?{}:null;hits.forEach(o=>S.bookHits[o.n]={...o,topic:1});tick()}
-async function startBook(q){
-  q=q.trim();if(!q)return;if(BK.ctl)BK.ctl.abort();const ctl=new AbortController();BK.ctl=ctl;
-  Object.assign(BK,{busy:true,q,title:'',editions:[],rows:[],by:[],steps:[],err:'',topic:null,local:false,mode:HOST?'host':'topic'});S.bookHits=null;openBook();
-  try{
-    if(HOST){try{await lookupHost(q,ctl.signal)}catch(e){if(e.code==='server_not_connected'||e.code==='not_in_manifest'||e.code==='capability_disabled'||e.code==='not_granted'){HOST=false;BK.mode='topic';if(SAMPLE)await lookupTopic(q,ctl.signal);else lookupLocal(q)}else throw e}}
-    else if(SAMPLE)await lookupTopic(q,ctl.signal);else lookupLocal(q);
-    sailToBest();
-  }catch(e){BK.err=errCopy(e)}
-  finally{if(BK.ctl===ctl){BK.busy=false;BK.ctl=null}renderBook()}
-}
-function errCopy(e){const c=e&&e.code;return c==='cancelled'?'已停止。':c==='none'?'館藏系統找不到這本書的紙本圖書，試試完整書名、作者或 ISBN。':c==='timeout'?'館藏系統回應太慢，稍後再試一次。':c==='approval_required'?'需要你允許網頁使用瀏覽器，按「重新查詢」再試一次。':c==='rate_limited'?'查詢太頻繁，等一下再試。':c==='not_granted'||c==='sampling_disabled'?'這個畫面無法使用 Claude 推薦，請用下方連結到館藏系統查詢。':c==='invalid_json'||c==='refused'||c==='empty_completion'?'沒能判斷這本書的主題，換個寫法試試。':'查詢中斷了（'+(c||'未知錯誤')+'），可以再試一次。'}
-function sailToBest(){const ok=BK.by.filter(o=>o.i>=0);const best=BK.mode==='host'?(ok.find(o=>o.shelf&&o.open)||ok.find(o=>o.shelf)||ok.find(o=>o.open)||ok[0]):BK.topic?.picks?.[0];if(!best)return;sail(best.i);}
-function sail(i){if(!W3.ok)return;focusIsland(i);S.sel=-1;
-  if(W3.quest){W3.scene.remove(W3.quest.b);W3.quest=null}
-  const p=W3.paths.find(x=>x.b===i);if(!p)return;const b=W3.boats[0].b.clone();b.scale.setScalar(2.1);
-  b.traverse(o=>{if(o.isMesh&&o.geometry.type==='BoxGeometry'&&o.position.y>.8){o.material=new THREE.MeshStandardMaterial({color:0xF5B921,emissive:0xF5B921,emissiveIntensity:.6})}});
-  W3.scene.add(b);W3.quest={b,p,u:0}}
-function openBook(){S.sel=-1;labEls.forEach(l=>l.classList.remove('sel'));renderBook();if(innerWidth<=760)$('index').classList.add('min')}
-function renderBook(){
-  const el=$('detail');el.hidden=false;el.dataset.mode='book';const t=nowT();
-  const head=`<button class="x" type="button" id="dx" aria-label="關閉">×</button><div class="dh"><div class="eyebrow">Book Voyage · ${BK.mode==='host'?'即時館藏':BK.local?'館藏查詢':'主題航線'}</div><h3>${esc(BK.title?BK.title.split(' / ')[0]:'「'+BK.q+'」')}</h3>
-    ${BK.title?`<div class="tag">${esc((BK.editions[BK.pick]||{}).au||'')}${(BK.editions[BK.pick]||{}).pub?' · '+esc(BK.editions[BK.pick].pub):''}</div>`:''}
-    <div class="steps">${BK.steps.map((s,k)=>`<span class="${k===BK.steps.length-1&&BK.busy?'now':''}">${esc(s)}</span>`).join('')}${BK.busy?'<button type="button" class="linkbtn" id="bkStop">停止</button>':''}</div></div>`;
-  let body='';
-  if(BK.mode==='host'&&BK.editions.length>1)body+=`<div class="sect">其他版本</div><div class="fchips">${BK.editions.map((e,k)=>`<button type="button" class="fchip" data-ed="${k}" aria-pressed="${k===BK.pick}">${esc(e.pub.split(',').pop()||e.title.slice(0,8))} · ${e.total} 冊</button>`).join('')}</div>`;
-  if(BK.mode==='host'&&BK.by.length){const tot=BK.by.reduce((a,o)=>({s:a.s+o.shelf,o:a.o+o.out,x:a.x+o.other}),{s:0,o:0,x:0});const ed=BK.editions[BK.pick]||{};
-    body+=`<div class="chips"><span class="chip"><span class="od" style="background:${tot.s?SCOL.open:SCOL.closed}"></span>在架 ${tot.s}</span><span class="chip">外借 ${tot.o}</span><span class="chip">調撥/展覽 ${tot.x}</span>${ed.wait?`<span class="chip">預約等待 ${ed.wait} 人</span>`:''}</div>
-    <p class="th" style="margin:0">${tot.s?'有館現在架上就有，船已經開往最近能借到的那座島。':'目前每一冊都不在架上，可以預約，書到後選一座方便的島取書。'}</p><div class="sect">有這本書的據點</div>`;
-    body+=BK.by.map(o=>{const isl=o.i>=0?ISLANDS[o.i]:null;const st=isl?status(isl.b[o.bi],t):null;
-      return`<div class="bitem"><div class="top"><b>${esc(o.n)}</b>${st?`<span class="st ${st.s}">${esc(st.label)}</span>`:''}</div>
-      <div class="th">${isl?esc(islName(isl)):'未對應到島嶼'} · ${o.shelf?`<b style="color:#226B3A">在架 ${o.shelf}</b>`:'在架 0'}${o.out?` · 外借 ${o.out}${o.due?'（最早 '+o.due.slice(5).replace('-','/')+' 到期）':''}`:''}${o.other?` · 調撥/展覽 ${o.other}`:''}</div>
-      ${isl?`<div class="lk"><button type="button" class="linkbtn" data-go="${o.i}" data-b="${o.bi}" style="padding:0">⛵ 航向這座島</button></div>`:''}</div>`}).join('');
-    body+=`<p class="foot" style="margin:0">館藏讀自北市圖館藏查詢系統（${esc(BK.at)}）。<a href="${BK.detail}" target="_blank" rel="noopener">到館藏系統預約 ↗</a></p>`;
-  }
-  if(BK.mode==='topic'&&BK.local&&BK.q){
-    body+=`<a class="btn bkgo" href="${searchURL(BK.q)}" target="_blank" rel="noopener">到北市圖查「${esc(BK.q)}」 ↗</a>
-    <p class="th" style="margin:0">在北市圖館藏查詢可以看到哪幾館有這本書、現在在不在架上，也可以直接預約。</p>
-    <p class="foot" style="margin:0">也可以查：<a href="${booksURL(BK.q)}" target="_blank" rel="noopener">博客來 ↗</a>　<a href="${gbooksURL(BK.q)}" target="_blank" rel="noopener">Google 圖書 ↗</a></p>`;
-    if(BK.topic&&BK.topic.picks.length){body+=`<div class="sect">館藏特色相關的島</div><p class="th" style="margin:0">依書名裡的主題關鍵字推薦，不代表這幾館一定有這本書。</p>`;
-      body+=BK.topic.picks.map(o=>{const b=ISLANDS[o.i].b[o.bi];const st=status(b,t);return`<div class="bitem"><div class="top"><b>${esc(o.n)}</b><span class="st ${st.s}">${esc(st.label)}</span></div><div class="th">${esc(islName(ISLANDS[o.i]))} · ${esc(o.why)}</div><div class="lk"><button type="button" class="linkbtn" data-go="${o.i}" data-b="${o.bi}" style="padding:0">⛵ 航向這座島</button></div></div>`}).join('')}
-  }
-  if(BK.mode==='topic'&&!BK.local&&BK.topic){body+=`<div class="nt">這個畫面不能連到館藏系統，以下是依主題推薦的島，不代表一定有這本書。要確認哪一館有書，請用下方連結。</div>${BK.topic.subject?`<p class="th" style="margin:0">${esc(BK.topic.subject)}</p>`:''}`;
-    body+=BK.topic.picks.map(o=>{const b=ISLANDS[o.i].b[o.bi];const st=status(b,t);return`<div class="bitem"><div class="top"><b>${esc(o.n)}</b><span class="st ${st.s}">${esc(st.label)}</span></div><div class="th">${esc(islName(ISLANDS[o.i]))} · ${esc(o.why)}</div><div class="lk"><button type="button" class="linkbtn" data-go="${o.i}" data-b="${o.bi}" style="padding:0">⛵ 航向這座島</button></div></div>`}).join('')||'<p class="th">沒有找到館藏特色相近的島。</p>';
-  }
-  if(BK.err)body+=`<div class="nt">${esc(BK.err)}</div>${BK.busy?'':'<button type="button" class="btn ghost" id="bkRetry" style="align-self:flex-start">重新查詢</button>'}`;
-  if(BK.q&&!BK.local)body+=`<p class="foot" style="margin:0"><a href="${searchURL(BK.q)}" target="_blank" rel="noopener">在北市圖館藏系統搜尋「${esc(BK.q)}」 ↗</a></p>`;
-  el.innerHTML=head+`<div class="db">${body}</div>`;
-  $('dx').onclick=()=>{if(BK.ctl)BK.ctl.abort();S.bookHits=null;el.dataset.mode='';closeDetail();tick()};
-  const st=$('bkStop');if(st)st.onclick=()=>BK.ctl&&BK.ctl.abort();
-  const rt=$('bkRetry');if(rt)rt.onclick=()=>startBook(BK.q);
-  el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>sail(+b.dataset.go));
-  el.querySelectorAll('[data-ed]').forEach(b=>b.onclick=async()=>{if(BK.busy)return;const k=+b.dataset.ed;BK.pick=k;BK.busy=true;BK.err='';const ctl=new AbortController();BK.ctl=ctl;
-    try{await loadEdition(BK.editions[k],ctl.signal);sailToBest()}catch(e){BK.err=errCopy(e)}finally{BK.busy=false;BK.ctl=null;renderBook()}});
-}
+const catSearch=q=>{q=q.trim();if(!q)return CAT+'/';const isbn=/^[\dXx-]{10,17}$/.test(q);return CAT+'/search?searchField='+(isbn?'ISBN':'FullText')+'&searchInput='+encodeURIComponent(isbn?q.replace(/-/g,''):q)};
+const bookURL=b=>b.isbn?CAT+'/search?searchField=ISBN&searchInput='+b.isbn:CAT+'/bookDetail/'+b.id;
+const BGROUP=[['','全部'],['親子','親子繪本'],['少年','兒童・少年'],['成人','成人'],['樂齡','樂齡']];
+let bookGroup='',bookPick=[];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function rollBooks(){const pool=BOOKS.filter(b=>!bookGroup||b.g===bookGroup);bookPick=shuffle(pool).slice(0,5)}
+function openBooks(){if(!bookPick.length)rollBooks();$('scrim').hidden=false;renderBooks()}
+function renderBooks(){const m=$('modal');
+  m.innerHTML=`<div class="mrow"><div class="eyebrow">Reading List · 北市圖館藏</div><button type="button" id="mx" aria-label="關閉" style="border:0;background:none;font-size:20px;cursor:pointer">×</button></div>
+   <h3>隨機推薦書單</h3><p>每本都查過北市圖有館藏，按書名到館藏系統看哪一館在架、線上預約。</p>
+   <div class="fchips">${BGROUP.map(([k,l])=>`<button type="button" class="fchip" data-bg="${k}" aria-pressed="${bookGroup===k}">${l}</button>`).join('')}</div>
+   <div class="blist">${bookPick.map(b=>{const tie=b.tie&&NAMEIDX[b.tie[0]];return`<div class="bk"><div class="bt"><a href="${bookURL(b)}" target="_blank" rel="noopener"><b>${esc(b.t)}</b> ↗</a><span class="bg">${esc(BGROUP.find(x=>x[0]===b.g)[1])}</span></div>
+     <div class="ba">${esc(b.a)}</div><p>${esc(b.r)}</p><div class="bm"><span>索書號 ${esc(b.c)}</span><span>北市圖 ${b.n} 冊</span>${tie?`<button type="button" class="linkbtn" data-tie="${esc(b.tie[0])}">⛵ ${esc(b.tie[1])}</button>`:''}</div></div>`}).join('')}</div>
+   <div class="mrow"><span class="foot">館藏冊數為 ${BOOKS_DATE} 查證，借閱狀態以館藏系統為準。</span><button class="btn" type="button" id="bRoll">換一批</button></div>`;
+  $('mx').onclick=()=>$('scrim').hidden=true;$('bRoll').onclick=()=>{rollBooks();renderBooks()};
+  m.querySelectorAll('[data-bg]').forEach(c=>c.onclick=()=>{bookGroup=c.dataset.bg;rollBooks();renderBooks()});
+  m.querySelectorAll('[data-tie]').forEach(c=>c.onclick=()=>{$('scrim').hidden=true;const [i,bi]=NAMEIDX[c.dataset.tie];S.actOpen.add(c.dataset.tie);select(i,bi)})}
+function wireBookSearch(){const q=$('bookQ'),go=$('bookGo');const upd=()=>go.href=catSearch(q.value);q.addEventListener('input',upd);upd();
+  $('bookForm').addEventListener('submit',e=>{e.preventDefault();if(!q.value.trim()){q.focus();return}upd();go.click()});
+  $('bookRec').onclick=()=>{rollBooks();openBooks()}}
 
 /* wire */
 $('q').addEventListener('input',e=>{S.query=e.target.value;renderList()});
-$('bookForm').addEventListener('submit',e=>{e.preventDefault();startBook($('bookQ').value)});
-function setTab(k){S.tab=k;['isl','open','svc'].forEach(x=>$('tab-'+x).setAttribute('aria-pressed',x===k));renderList()}
-['isl','open','svc'].forEach(k=>$('tab-'+k).onclick=()=>setTab(k));
+wireBookSearch();
+function setTab(k){S.tab=k;['isl','open','act','svc'].forEach(x=>$('tab-'+x).setAttribute('aria-pressed',x===k));renderList()}
+['isl','open','act','svc'].forEach(k=>$('tab-'+k).onclick=()=>setTab(k));
 $('bHome').onclick=()=>{closeDetail();S.bird=false;renderTools();home()};
-$('bQuiz').onclick=openQuiz;$('quizCard').onclick=openQuiz;$('bHelp').onclick=()=>openTour(0);
+$('bQuiz').onclick=openQuiz;$('bHelp').onclick=()=>openTour(0);
 $('bList').onclick=()=>{const ix=$('index');if(innerWidth<=760){ix.hidden=false;ix.classList.toggle('min')}else ix.hidden=!ix.hidden;
   $('bList').setAttribute('aria-pressed',!ix.hidden&&!ix.classList.contains('min'));document.querySelector('.corner').style.right=(innerWidth>760&&ix.hidden)?'calc(12px + var(--sr))':''};
 $('grab').onclick=()=>$('index').classList.toggle('min');
@@ -948,10 +1299,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('scrim').hidd
 makeLabels();
 const ok=init3d();
 if(!ok){$('stage').innerHTML='<div class="nogl"><div><h3>這台裝置無法顯示 3D 群島</h3><p style="color:var(--muted)">清單和島嶼資訊仍然可以用，從右側（手機在下方）選一座島。</p></div></div>';$('labels').hidden=true;$('toolBar').hidden=true}
-renderTools();tick();setInterval(tick,30000);
-let seen=false;try{seen=!!localStorage.getItem('ra-tour2')}catch(e){}
+renderTools();tick();applyMine();setInterval(tick,30000);
+let seen=false;try{seen=!!localStorage.getItem('ra-tour3')}catch(e){}
 if(!seen)openTour(0);
 
 </script>
+
 
 </body></html>
