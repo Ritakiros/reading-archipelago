@@ -1,7 +1,7 @@
 """閱讀群島：讀者功能測試。
 用法：python3 tests/test_site.py [網址]   （不給網址就在本機開 http.server 測 index.html）
 需要：pip install playwright && playwright install chromium
-時間固定在 2026-12-05（六）10:00 臺北時間，活動與開館狀態才有固定答案。
+時間固定在活動表當月第二個星期六 10:00（臺北時間），活動與開館狀態才有固定答案；月份從網頁的 ACT_YM 讀出，每月換活動表也不用改測試。
 """
 import asyncio, os, sys, json, subprocess, time, urllib.parse
 from playwright.async_api import async_playwright
@@ -9,7 +9,7 @@ from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.environ.get('SHOTS')  # 截圖資料夾（選用）
 CAT = 'https://book.tpml.edu.tw'
-NOW = '2026-12-05T10:00:00+08:00'
+NOW = None  # 由 pick_now() 依網頁的 ACT_YM 決定
 FAILS = []
 
 def check(cond, msg):
@@ -22,6 +22,17 @@ def launch_args():
 
 async def open_index(pg):
     await pg.evaluate("()=>{const ix=document.getElementById('index');ix.hidden=false;ix.classList.remove('min')}")
+
+async def pick_now(p, url):
+    import datetime
+    b = await p.chromium.launch(**launch_args())
+    pg = await b.new_page()
+    await pg.goto(url, wait_until='domcontentloaded', timeout=60000)
+    y, m = await pg.evaluate("()=>ACT_YM")
+    await b.close()
+    d = datetime.date(y, m, 8)
+    while d.weekday() != 5: d += datetime.timedelta(days=1)  # 8–14 日之間的星期六，避開每月第一個星期四
+    return d.isoformat() + 'T10:00:00+08:00'
 
 async def run(p, url, name, vp, mobile):
     print(f'[{name}] {vp["width"]}x{vp["height"]}')
@@ -59,13 +70,20 @@ async def run(p, url, name, vp, mobile):
     await pg.click('#mx')
 
     # 3. 分館卡片：活動、行事曆、兒童遊戲與樂齡標示
+    lec = await pg.evaluate("""()=>{const t=nowT();const a=ACTS.find(a=>a.kind==='講座'&&a.time&&a.days.some(d=>d.d>=t.ymd));if(!a)return null;
+        const d=a.days.find(d=>d.d>=t.ymd);const [h,mi]=a.time.split('-')[0].split(':').map(Number);
+        const u=new Date(Date.UTC(+d.d.slice(0,4),+d.d.slice(5,7)-1,+d.d.slice(8),h-8,mi)).toISOString().replace(/[-:]/g,'').replace(/\\.\\d{3}/,'');
+        S.actOpen.add(a.n);const [i,bi]=NAMEIDX[a.n];select(i,bi);return {n:a.n,title:a.title,utc:u}}""")
+    check(lec is not None, '活動表裡有接下來的講座')
+    if lec:
+        d = await pg.evaluate("""()=>{const el=document.getElementById('detail');return {text:el.innerText,
+            cal:[...el.querySelectorAll('.cal a')].map(a=>a.href)}}""")
+        if SHOTS: await pg.screenshot(path=f'{SHOTS}/{name}-講座.png')
+        check(lec['title'] in d['text'], f"{lec['n']}卡片列出講座「{lec['title']}」")
+        check(any(h.startswith('https://calendar.google.com/calendar/render?action=TEMPLATE') and lec['utc'] in h for h in d['cal']), '講座有 Google 日曆連結，時間換算正確：' + lec['utc'])
+        check(any(h.startswith('https://outlook.live.com/') for h in d['cal']), '講座有 Outlook 連結')
     await pg.evaluate("()=>select(0,0)")
-    d = await pg.evaluate("""()=>{const el=document.getElementById('detail');return {text:el.innerText,
-        cal:[...el.querySelectorAll('.cal a')].map(a=>a.href), acts:el.querySelectorAll('details.acts .act').length}}""")
-    if SHOTS: await pg.screenshot(path=f'{SHOTS}/{name}-總館.png')
-    check('每月一書講座' in d['text'], '總館卡片有 12/12 每月一書講座')
-    check(any(h.startswith('https://calendar.google.com/calendar/render?action=TEMPLATE') and '20261212T063000Z' in h for h in d['cal']), '講座有 Google 日曆連結（12/12 14:30 臺北時間）')
-    check(any(h.startswith('https://outlook.live.com/') for h in d['cal']), '講座有 Outlook 連結')
+    d = await pg.evaluate("()=>({text:document.getElementById('detail').innerText})")
     check('樂齡中心' in d['text'] and '可量血壓' in d['text'], '總館標示樂齡中心可量血壓')
     i, bi = await pg.evaluate("()=>NAMEIDX['柳鄉兒童圖書館']")
     await pg.evaluate(f"()=>select({i},{bi})")
@@ -121,6 +139,9 @@ async def main():
         time.sleep(1); url = 'http://localhost:8799/'
     try:
         async with async_playwright() as p:
+            global NOW
+            NOW = await pick_now(p, url)
+            print('測試時間', NOW)
             await run(p, url, 'desktop', {'width': 1440, 'height': 900}, False)
             await run(p, url, 'mobile', {'width': 390, 'height': 844}, True)
     finally:

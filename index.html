@@ -262,6 +262,7 @@ a.act:hover b{text-decoration:underline}
 .bk .bt a{color:var(--ink);text-decoration:none}.bk .bt a:hover b{text-decoration:underline}
 .bk .bg{font-family:var(--f-mono);font-size:10.5px;background:var(--paper2);border-radius:5px;padding:0 5px;white-space:nowrap;color:var(--muted)}
 .bk .ba{font-size:12px;color:var(--muted)}
+.bk .baw{font-size:12px;color:#7A5605}
 .bk p{margin:0;font-size:13px;color:var(--ink)}
 .bk .bm{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11px;color:var(--muted);align-items:center}
 .bk .bm .linkbtn{font-family:var(--f-body);font-size:12px;padding:0}
@@ -1274,7 +1275,7 @@ function renderBooks(){const m=$('modal');
    <h3>隨機推薦書單</h3><p>每本都查過北市圖有館藏，按書名到館藏系統看哪一館在架、線上預約。</p>
    <div class="fchips">${BGROUP.map(([k,l])=>`<button type="button" class="fchip" data-bg="${k}" aria-pressed="${bookGroup===k}">${l}</button>`).join('')}</div>
    <div class="blist">${bookPick.map(b=>{const tie=b.tie&&NAMEIDX[b.tie[0]];return`<div class="bk"><div class="bt"><a href="${bookURL(b)}" target="_blank" rel="noopener"><b>${esc(b.t)}</b> ↗</a><span class="bg">${esc(BGROUP.find(x=>x[0]===b.g)[1])}</span></div>
-     <div class="ba">${esc(b.a)}</div><p>${esc(b.r)}</p><div class="bm"><span>索書號 ${esc(b.c)}</span><span>北市圖 ${b.n} 冊</span>${tie?`<button type="button" class="linkbtn" data-tie="${esc(b.tie[0])}">⛵ ${esc(b.tie[1])}</button>`:''}</div></div>`}).join('')}</div>
+     <div class="ba">${esc(b.a)}</div>${b.aw?`<div class="baw">🏆 ${esc(b.aw)}</div>`:''}<p>${esc(b.r)}</p><div class="bm"><span>索書號 ${esc(b.c)}</span><span>北市圖 ${b.n} 冊</span>${tie?`<button type="button" class="linkbtn" data-tie="${esc(b.tie[0])}">⛵ ${esc(b.tie[1])}</button>`:''}</div></div>`}).join('')}</div>
    <div class="mrow"><span class="foot">館藏冊數為 ${BOOKS_DATE} 查證，借閱狀態以館藏系統為準。</span><button class="btn" type="button" id="bRoll">換一批</button></div>`;
   $('mx').onclick=()=>$('scrim').hidden=true;$('bRoll').onclick=()=>{rollBooks();renderBooks()};
   m.querySelectorAll('[data-bg]').forEach(c=>c.onclick=()=>{bookGroup=c.dataset.bg;rollBooks();renderBooks()});
